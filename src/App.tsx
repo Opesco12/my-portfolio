@@ -19,10 +19,12 @@ import ScrollToTop from "./components/ScrollToTop";
 const Layout = () => (
   <div className="min-h-screen bg-cream text-ink">
     <Navbar />
-    <div className="min-h-screen">
-      <Outlet />
+    <div id="page-content">
+      <div className="min-h-screen">
+        <Outlet />
+      </div>
+      <Footer />
     </div>
-    <Footer />
   </div>
 );
 

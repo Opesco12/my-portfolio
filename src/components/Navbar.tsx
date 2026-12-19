@@ -15,6 +15,8 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const navRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const openButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasMenuOpenRef = useRef(false);
@@ -104,20 +106,52 @@ const Navbar = () => {
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
+    const navElement = navRef.current;
+    const pageContent = document.getElementById("page-content");
+
     if (isMenuOpen) {
       wasMenuOpenRef.current = true;
       const previousOverflow = document.body.style.overflow;
-      const closeOnEscape = (event: KeyboardEvent) => {
-        if (event.key === "Escape") setIsMenuOpen(false);
+
+      navElement?.setAttribute("inert", "");
+      pageContent?.setAttribute("inert", "");
+
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          setIsMenuOpen(false);
+          return;
+        }
+
+        if (event.key !== "Tab" || !menuRef.current) return;
+
+        const focusable = Array.from(
+          menuRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       };
 
       document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", closeOnEscape);
+      window.addEventListener("keydown", handleKeyDown);
       requestAnimationFrame(() => closeButtonRef.current?.focus());
 
       return () => {
+        navElement?.removeAttribute("inert");
+        pageContent?.removeAttribute("inert");
         document.body.style.overflow = previousOverflow;
-        window.removeEventListener("keydown", closeOnEscape);
+        window.removeEventListener("keydown", handleKeyDown);
       };
     }
 
@@ -143,6 +177,7 @@ const Navbar = () => {
   return (
     <>
       <nav
+        ref={navRef}
         aria-label="Main navigation"
         className={`sticky top-0 z-50 border-b bg-cream px-5 py-3 transition-colors duration-200 sm:px-8 ${
           isScrolled ? "border-line" : "border-transparent"
@@ -217,6 +252,7 @@ const Navbar = () => {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
+            ref={menuRef}
             id="mobile-navigation-menu"
             role="dialog"
             aria-modal="true"
