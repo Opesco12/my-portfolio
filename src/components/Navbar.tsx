@@ -99,7 +99,7 @@ const Navbar = () => {
 
     const animationFrame = requestAnimationFrame(() => scrollToSection(hash));
     return () => cancelAnimationFrame(animationFrame);
-  }, [location.hash, location.pathname, scrollToSection]);
+  }, [location.hash, location.key, location.pathname, scrollToSection]);
 
   useEffect(() => {
     setIsMenuOpen(false);

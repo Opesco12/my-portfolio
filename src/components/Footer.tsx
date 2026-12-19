@@ -2,10 +2,10 @@ import { Github, Linkedin, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const navigationLinks = [
-  { label: "About", href: "/#about", isRoute: false },
-  { label: "Services", href: "/#services", isRoute: false },
-  { label: "Projects", href: "/projects", isRoute: true },
-  { label: "Contact", href: "/#contact", isRoute: false },
+  { label: "About", to: "/#about" },
+  { label: "Services", to: "/#services" },
+  { label: "Projects", to: "/projects" },
+  { label: "Contact", to: "/#contact" },
 ];
 
 const Footer = () => {
@@ -19,12 +19,12 @@ const Footer = () => {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 md:grid-cols-[1.5fr_0.8fr_1fr]">
           <div>
-            <a
-              href="/#about"
+            <Link
+              to="/#about"
               className="inline-flex min-h-11 items-center font-display text-2xl font-medium text-cream transition-colors duration-200 hover:text-mist"
             >
               Emmanuel Oyeleke
-            </a>
+            </Link>
             <p className="mt-3 max-w-sm text-base leading-relaxed text-mist">
               Web and mobile applications built with React, React Native, and
               TypeScript.
@@ -95,25 +95,15 @@ const Footer = () => {
               aria-label="Footer navigation"
               className="mt-4 flex flex-col items-start gap-1"
             >
-              {navigationLinks.map((link) =>
-                link.isRoute ? (
-                  <Link
-                    key={link.label}
-                    to={link.href}
-                    className="inline-flex min-h-11 items-center text-base text-mist transition-colors duration-200 hover:text-cream"
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className="inline-flex min-h-11 items-center text-base text-mist transition-colors duration-200 hover:text-cream"
-                  >
-                    {link.label}
-                  </a>
-                ),
-              )}
+              {navigationLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  to={link.to}
+                  className="inline-flex min-h-11 items-center text-base text-mist transition-colors duration-200 hover:text-cream"
+                >
+                  {link.label}
+                </Link>
+              ))}
             </nav>
           </div>
 
