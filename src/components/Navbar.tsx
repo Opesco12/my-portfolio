@@ -14,7 +14,7 @@ const navLinks = [
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("about");
+  const [activeSection, setActiveSection] = useState("");
   const openButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasMenuOpenRef = useRef(false);
@@ -59,7 +59,7 @@ const Navbar = () => {
       animationFrame = requestAnimationFrame(() => {
         const probePosition =
           window.scrollY + Math.min(window.innerHeight * 0.35, 320);
-        let currentSection = sectionIds[0];
+        let currentSection = "";
 
         sectionIds.forEach((id) => {
           const section = document.getElementById(id);
