@@ -72,11 +72,6 @@ const About = () => {
             <Highlight>investment and fintech teams</Highlight>.
           </h1>
 
-          <p className="mt-8 max-w-[65ch] text-lg leading-relaxed text-slate md:text-xl">
-            Most recently: Pathway Asset Management’s investor portal and its
-            app on the App Store and Google Play.
-          </p>
-
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <a
               href="mailto:oyelekemmanuel@gmail.com"
