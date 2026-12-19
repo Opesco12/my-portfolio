@@ -5,7 +5,7 @@ type HighlightProps = {
 };
 
 const Highlight = ({ children }: HighlightProps) => (
-  <span className="bg-night px-[0.2em] py-[0.1em] text-cream [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
+  <span className="bg-night px-[0.12em] text-cream [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
     {children}
   </span>
 );

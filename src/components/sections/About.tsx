@@ -67,7 +67,7 @@ const About = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: "easeOut" }}
         >
-          <h1 className="max-w-4xl font-display text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
+          <h1 className="max-w-4xl font-display text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.18] tracking-[-0.025em] text-ink">
             I build web and mobile apps for{" "}
             <Highlight>investment and fintech teams</Highlight>.
           </h1>
