@@ -1,22 +1,70 @@
+import { Fragment, type ComponentType, type SVGProps } from "react";
 import { motion } from "framer-motion";
 
-const offerings = [
+import {
+  ExpoIcon,
+  FirebaseIcon,
+  GitIcon,
+  GithubIcon,
+  ReactIcon,
+  ReactNativeIcon,
+  TailwindIcon,
+  TypescriptIcon,
+  VercelIcon,
+} from "@/components/skillIcons";
+
+type Tool = {
+  name: string;
+  Icon?: ComponentType<SVGProps<SVGSVGElement>>;
+};
+
+type Offering = {
+  name: string;
+  description: string;
+  tools: Tool[];
+};
+
+const offerings: Offering[] = [
   {
     name: "Web applications",
     description:
       "Dashboards and investor portals in React and TypeScript, responsive and accessible.",
-    tools: "React, TypeScript, Tailwind CSS, Firebase, Vercel",
+    tools: [
+      { name: "React", Icon: ReactIcon },
+      { name: "TypeScript", Icon: TypescriptIcon },
+      { name: "Tailwind CSS", Icon: TailwindIcon },
+      { name: "Firebase", Icon: FirebaseIcon },
+      { name: "Vercel", Icon: VercelIcon },
+    ],
   },
   {
     name: "Mobile apps",
     description:
       "Cross-platform iOS and Android apps with React Native and Expo, shipped to the App Store and Google Play.",
-    tools: "React Native, Expo, Reanimated, TypeScript",
+    tools: [
+      { name: "React Native", Icon: ReactNativeIcon },
+      { name: "Expo", Icon: ExpoIcon },
+      { name: "Reanimated" },
+      { name: "TypeScript", Icon: TypescriptIcon },
+    ],
   },
   {
     name: "Landing pages and business sites",
     description: "Fast sites that explain an offer and work on any screen.",
-    tools: "React, Tailwind CSS, Vercel",
+    tools: [
+      { name: "React", Icon: ReactIcon },
+      { name: "Tailwind CSS", Icon: TailwindIcon },
+      { name: "Vercel", Icon: VercelIcon },
+    ],
+  },
+  {
+    name: "Version control",
+    description:
+      "Clean commit history, focused pull requests and code that is easy to review.",
+    tools: [
+      { name: "Git", Icon: GitIcon },
+      { name: "GitHub", Icon: GithubIcon },
+    ],
   },
 ];
 
@@ -49,9 +97,24 @@ const Services = () => {
               <p className="max-w-[65ch] text-base leading-relaxed text-ink md:text-lg">
                 {item.description}
               </p>
-              <p className="text-base leading-relaxed text-slate">
-                {item.tools}
-              </p>
+              <ul className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-base leading-relaxed text-slate">
+                {item.tools.map(({ name, Icon }, index) => (
+                  <Fragment key={name}>
+                    {index > 0 && (
+                      <li
+                        aria-hidden="true"
+                        className="text-slate/60"
+                      >
+                        ·
+                      </li>
+                    )}
+                    <li className="inline-flex items-center gap-1.5">
+                      {Icon && <Icon className="h-4 w-4 shrink-0" />}
+                      {name}
+                    </li>
+                  </Fragment>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
