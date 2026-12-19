@@ -39,7 +39,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="flex h-11 w-11 items-center justify-center rounded-[8px] text-cream transition-colors duration-200 hover:text-mist"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-cream transition-colors duration-200 hover:text-mist"
               >
                 <Github
                   size={20}
@@ -52,7 +52,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="X"
-                className="flex h-11 w-11 items-center justify-center rounded-[8px] text-cream transition-colors duration-200 hover:text-mist"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-cream transition-colors duration-200 hover:text-mist"
               >
                 <svg
                   aria-hidden="true"
@@ -67,7 +67,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-11 w-11 items-center justify-center rounded-[8px] text-cream transition-colors duration-200 hover:text-mist"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-cream transition-colors duration-200 hover:text-mist"
               >
                 <Linkedin
                   size={20}
@@ -78,7 +78,7 @@ const Footer = () => {
               <a
                 href="mailto:oyelekemmanuel@gmail.com"
                 aria-label="Email"
-                className="flex h-11 w-11 items-center justify-center rounded-[8px] text-cream transition-colors duration-200 hover:text-mist"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-cream transition-colors duration-200 hover:text-mist"
               >
                 <Mail
                   size={20}

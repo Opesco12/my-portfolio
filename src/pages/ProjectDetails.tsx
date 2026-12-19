@@ -148,7 +148,7 @@ const ProjectDetails = () => {
         <section
           aria-label="Project gallery"
           data-surface="dark"
-          className="mt-12 overflow-hidden rounded-[28px] bg-navy p-4 sm:p-6 md:mt-16 md:p-8"
+          className="mt-12 overflow-hidden rounded-lg bg-navy p-4 sm:p-6 md:mt-16 md:p-8"
         >
           <Carousel
             setApi={setApi}
@@ -165,7 +165,7 @@ const ProjectDetails = () => {
                       setIsLightboxOpen(true);
                     }}
                     aria-label={`Open ${project.title} screenshot ${index + 1}`}
-                    className="block w-full cursor-zoom-in overflow-hidden rounded-[16px] bg-surface"
+                    className="block w-full cursor-zoom-in overflow-hidden rounded-md bg-surface"
                   >
                     <img
                       src={image}
@@ -242,7 +242,7 @@ const ProjectDetails = () => {
 
                 <section
                   data-surface="dark"
-                  className="rounded-[28px] bg-night p-8 text-cream md:p-10"
+                  className="rounded-lg bg-night p-8 text-cream md:p-10"
                 >
                   <h2 className="font-display text-2xl font-medium text-mist">
                     Outcome
@@ -255,7 +255,7 @@ const ProjectDetails = () => {
             )}
           </div>
 
-          <aside className="h-fit rounded-[28px] bg-surface p-6 md:p-8 lg:sticky lg:top-28">
+          <aside className="h-fit rounded-lg bg-surface p-6 md:p-8 lg:sticky lg:top-28">
             <h2 className="font-display text-2xl font-medium text-ink">
               Project details
             </h2>
@@ -282,7 +282,7 @@ const ProjectDetails = () => {
 
             {project.mobileApp && project.expoUrl && (
               <div className="mt-8 border-t border-line pt-8">
-                <div className="rounded-[16px] bg-surface p-2">
+                <div className="rounded-md bg-surface p-2">
                   <QRCode
                     size={256}
                     style={{ height: "auto", maxWidth: "100%", width: "100%" }}

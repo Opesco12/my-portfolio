@@ -188,7 +188,7 @@ const Navbar = () => {
             to="/"
             onClick={handleHomeClick}
             aria-label="Go to the top of the homepage"
-            className="inline-flex min-h-11 items-center rounded-[8px] px-2 font-mono text-lg font-bold tracking-[-0.06em] text-ink transition-opacity duration-200 hover:opacity-70"
+            className="inline-flex min-h-11 items-center rounded-sm px-2 font-mono text-lg font-bold tracking-[-0.06em] text-ink transition-opacity duration-200 hover:opacity-70"
           >
             {"</>"}
           </Link>
@@ -239,7 +239,7 @@ const Navbar = () => {
             aria-label="Open navigation menu"
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation-menu"
-            className="flex h-11 w-11 items-center justify-center justify-self-end rounded-[8px] border border-slate text-ink transition-colors duration-200 hover:bg-surface active:bg-line md:hidden"
+            className="flex h-11 w-11 items-center justify-center justify-self-end rounded-sm border border-slate text-ink transition-colors duration-200 hover:bg-surface active:bg-line md:hidden"
           >
             <Menu
               size={22}
@@ -274,7 +274,7 @@ const Navbar = () => {
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="flex h-11 w-11 items-center justify-center rounded-[8px] border border-mist text-cream transition-colors duration-200 hover:bg-navy active:bg-navy"
+                  className="flex h-11 w-11 items-center justify-center rounded-sm border border-mist text-cream transition-colors duration-200 hover:bg-navy active:bg-navy"
                 >
                   <X
                     size={22}

@@ -83,7 +83,7 @@ const About = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="flex h-11 w-11 items-center justify-center rounded-[8px] text-ink transition-colors duration-200 hover:text-slate"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-ink transition-colors duration-200 hover:text-slate"
               >
                 {icon}
               </a>
@@ -102,7 +102,7 @@ const About = () => {
             alt="Portrait of Emmanuel Oyeleke"
             width={640}
             height={640}
-            className="aspect-square w-full rounded-[16px] object-cover"
+            className="aspect-square w-full rounded-md object-cover"
           />
 
           <div>

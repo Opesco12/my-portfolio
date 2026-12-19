@@ -41,7 +41,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
     <Link
       to={`/projects/${project.slug}`}
       data-surface="dark"
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-[28px] text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night lg:min-h-[420px] ${groundClass}`}
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-lg text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night lg:min-h-[420px] ${groundClass}`}
     >
       <div
         className={`relative z-10 flex flex-1 flex-col p-8 sm:p-10 lg:w-[54%] lg:p-10 lg:pr-4 ${
@@ -84,7 +84,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
             className="block h-auto w-full object-contain"
           />
         ) : (
-          <div className="overflow-hidden rounded-tl-[16px] bg-surface lg:rounded-[16px]">
+          <div className="overflow-hidden rounded-tl-md bg-surface lg:rounded-md">
             <img
               src={previewSrc}
               alt=""

@@ -140,7 +140,7 @@ const Contact = () => {
   };
 
   const inputBaseClass =
-    "w-full rounded-[8px] border bg-navy px-4 py-3 text-base text-cream placeholder:text-mist transition-colors duration-200";
+    "w-full rounded-sm border bg-navy px-4 py-3 text-base text-cream placeholder:text-mist transition-colors duration-200";
 
   return (
     <section
