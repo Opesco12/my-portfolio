@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 
 import emmanuelPortrait from "@/assets/emmanuel-portrait.png";
 import Highlight from "@/components/Highlight";
@@ -8,7 +8,6 @@ const socialLinks = [
   {
     label: "GitHub",
     href: "https://github.com/Opesco12",
-    external: true,
     icon: (
       <Github
         size={20}
@@ -20,7 +19,6 @@ const socialLinks = [
   {
     label: "X",
     href: "https://x.com/Opesco123",
-    external: true,
     icon: (
       <svg
         aria-hidden="true"
@@ -34,21 +32,8 @@ const socialLinks = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/emmanuel-oyeleke-330469320/",
-    external: true,
     icon: (
       <Linkedin
-        size={20}
-        strokeWidth={1.8}
-        aria-hidden="true"
-      />
-    ),
-  },
-  {
-    label: "Email",
-    href: "mailto:oyelekemmanuel@gmail.com",
-    external: false,
-    icon: (
-      <Mail
         size={20}
         strokeWidth={1.8}
         aria-hidden="true"
@@ -91,12 +76,12 @@ const About = () => {
             className="mt-8 flex items-center gap-2"
             aria-label="Social links"
           >
-            {socialLinks.map(({ label, href, external, icon }) => (
+            {socialLinks.map(({ label, href, icon }) => (
               <a
                 key={label}
                 href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noreferrer" : undefined}
+                target="_blank"
+                rel="noreferrer"
                 aria-label={label}
                 className="flex h-11 w-11 items-center justify-center rounded-[8px] text-ink transition-colors duration-200 hover:text-slate"
               >
