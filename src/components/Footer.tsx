@@ -14,7 +14,7 @@ const Footer = () => {
   return (
     <footer
       data-surface="dark"
-      className="bg-navy px-5 py-16 text-cream sm:px-8 md:py-24"
+      className="border-t border-line-night bg-navy px-5 py-16 text-cream sm:px-8 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 md:grid-cols-[1.5fr_0.8fr_1fr]">
