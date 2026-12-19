@@ -49,48 +49,61 @@ const About = () => {
     <>
       <section className="bg-cream px-5 py-16 sm:px-8 md:py-24 lg:py-32">
         <motion.div
-          className="mx-auto w-full max-w-6xl"
+          className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: "easeOut" }}
         >
-          <h1 className="max-w-4xl font-display text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.18] tracking-[-0.025em] text-ink">
-            I build web and mobile apps for{" "}
-            <Highlight>investment and fintech teams</Highlight>.
-          </h1>
+          <div>
+            <p className="font-display text-xl font-medium text-slate sm:text-2xl">
+              Hi, I’m Emmanuel,
+            </p>
+            <h1 className="mt-3 max-w-4xl font-display text-[clamp(2.5rem,5.5vw,4.25rem)] font-medium leading-[1.18] tracking-[-0.025em] text-ink">
+              I build web and mobile apps for{" "}
+              <Highlight>investment and fintech teams</Highlight>.
+            </h1>
 
-          <div className="mt-10 flex flex-wrap items-center gap-6">
-            <a
-              href="mailto:oyelekemmanuel@gmail.com"
-              className={cn(pillDark, "px-6 py-3 text-base")}
-            >
-              Email me
-            </a>
-            <a
-              href="#projects"
-              className={textLink}
-            >
-              See my work
-            </a>
-          </div>
-
-          <div
-            className="mt-8 flex items-center gap-2"
-            aria-label="Social links"
-          >
-            {socialLinks.map(({ label, href, icon }) => (
+            <div className="mt-10 flex flex-wrap items-center gap-6">
               <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
-                className="flex h-11 w-11 items-center justify-center rounded-sm text-ink transition-colors duration-200 hover:text-slate"
+                href="mailto:oyelekemmanuel@gmail.com"
+                className={cn(pillDark, "px-6 py-3 text-base")}
               >
-                {icon}
+                Email me
               </a>
-            ))}
+              <a
+                href="#projects"
+                className={textLink}
+              >
+                See my work
+              </a>
+            </div>
+
+            <div
+              className="mt-8 flex items-center gap-2"
+              aria-label="Social links"
+            >
+              {socialLinks.map(({ label, href, icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  className="flex h-11 w-11 items-center justify-center rounded-sm text-ink transition-colors duration-200 hover:text-slate"
+                >
+                  {icon}
+                </a>
+              ))}
+            </div>
           </div>
+
+          <img
+            src={emmanuelPortrait}
+            alt="Portrait of Emmanuel Oyeleke"
+            width={640}
+            height={640}
+            className="aspect-square w-full max-w-sm rounded-md object-cover lg:max-w-none"
+          />
         </motion.div>
       </section>
 
@@ -98,31 +111,21 @@ const About = () => {
         id="about"
         className="bg-surface px-5 py-16 sm:px-8 md:py-24"
       >
-        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
-          <img
-            src={emmanuelPortrait}
-            alt="Portrait of Emmanuel Oyeleke"
-            width={640}
-            height={640}
-            className="aspect-square w-full rounded-md object-cover"
-          />
-
-          <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              viewport={{ once: true, amount: 0.3 }}
-              className="font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-4xl md:text-5xl"
-            >
-              Developer by day, chess player and keyboardist after hours.
-            </motion.h2>
-            <p className="mt-6 max-w-[65ch] text-lg leading-relaxed text-slate">
-              I’m a software developer who turns product ideas into working web
-              and mobile applications. When I’m not coding, you’ll usually find
-              me at a chessboard or playing the keyboard.
-            </p>
-          </div>
+        <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-[1.1fr_0.9fr] md:gap-x-16 md:gap-y-10">
+          <motion.h2
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.3 }}
+            className="font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-4xl md:text-5xl"
+          >
+            Developer by day, chess player and keyboardist after hours.
+          </motion.h2>
+          <p className="max-w-[65ch] text-lg leading-relaxed text-slate md:col-start-2 md:row-start-2">
+            I’m a software developer who turns product ideas into working web
+            and mobile applications. When I’m not coding, you’ll usually find me
+            at a chessboard or playing the keyboard.
+          </p>
         </div>
       </section>
     </>

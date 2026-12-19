@@ -3,11 +3,17 @@ import { motion } from "framer-motion";
 
 import {
   ExpoIcon,
+  ExpressIcon,
   FirebaseIcon,
   GitIcon,
   GithubIcon,
+  MongodbIcon,
+  MysqlIcon,
+  PostgresqlIcon,
+  PrismaIcon,
   ReactIcon,
   ReactNativeIcon,
+  SupabaseIcon,
   TailwindIcon,
   TypescriptIcon,
   VercelIcon,
@@ -28,11 +34,17 @@ const offerings: Offering[] = [
   {
     name: "Web applications",
     description:
-      "Dashboards and investor portals in React and TypeScript, responsive and accessible.",
+      "Dashboards and investor portals, from a responsive React frontend to the Express APIs and SQL or NoSQL databases behind it.",
     tools: [
       { name: "React", Icon: ReactIcon },
       { name: "TypeScript", Icon: TypescriptIcon },
       { name: "Tailwind CSS", Icon: TailwindIcon },
+      { name: "Express", Icon: ExpressIcon },
+      { name: "Prisma", Icon: PrismaIcon },
+      { name: "PostgreSQL", Icon: PostgresqlIcon },
+      { name: "MySQL", Icon: MysqlIcon },
+      { name: "MongoDB", Icon: MongodbIcon },
+      { name: "Supabase", Icon: SupabaseIcon },
       { name: "Firebase", Icon: FirebaseIcon },
       { name: "Vercel", Icon: VercelIcon },
     ],
