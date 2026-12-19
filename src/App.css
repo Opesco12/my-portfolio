@@ -10,24 +10,8 @@
 
 @font-face {
   font-family: "Gambetta";
-  src: url("./assets/fonts/Gambetta-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Gambetta";
   src: url("./assets/fonts/Gambetta-Medium.woff2") format("woff2");
   font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Gambetta";
-  src: url("./assets/fonts/Gambetta-Semibold.woff2") format("woff2");
-  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -69,7 +53,6 @@
   --color-muted-foreground: var(--color-slate);
   --color-accent: var(--color-cream);
   --color-accent-foreground: var(--color-ink);
-  --color-destructive: #991b1b;
   --color-border: var(--color-line);
   --color-input: var(--color-slate);
   --color-ring: var(--color-night);
