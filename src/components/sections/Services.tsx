@@ -1,78 +1,67 @@
-import { LayoutTemplate, MonitorSmartphone, Smartphone } from "lucide-react";
 import { motion } from "framer-motion";
 
-const services = [
+const offerings = [
   {
-    title: "Web Application Development",
+    name: "Web applications",
     description:
-      "Responsive, accessible web applications and dashboards built around your product goals and users.",
-    icon: MonitorSmartphone,
+      "Dashboards and investor portals in React and TypeScript, responsive and accessible.",
+    tools: "React, TypeScript, Tailwind CSS, Firebase, Vercel",
   },
   {
-    title: "Mobile App Development",
+    name: "Mobile apps",
     description:
-      "Cross-platform mobile applications for iOS and Android, built with React Native and Expo.",
-    icon: Smartphone,
+      "Cross-platform iOS and Android apps with React Native and Expo, shipped to the App Store and Google Play.",
+    tools: "React Native, Expo, Reanimated, TypeScript",
   },
   {
-    title: "Landing Pages & Business Websites",
+    name: "Landing pages and business sites",
     description:
-      "Fast, polished websites that communicate your offer clearly and work beautifully on every screen.",
-    icon: LayoutTemplate,
+      "Fast sites that explain an offer and work on any screen.",
+    tools: "React, Tailwind CSS, Vercel",
   },
 ];
 
 const Services = () => {
   return (
-    <motion.section
+    <section
       id="services"
-      initial={{ y: 50, opacity: 0 }}
-      whileInView={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true, amount: 0.2 }}
-      className="bg-[#f6f2e9] px-5 py-16 sm:px-8 md:py-24"
+      className="bg-cream px-5 py-16 sm:px-8 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
-        <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary">
-          Services I offer
-        </p>
-        <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <h2 className="max-w-2xl font-display text-4xl font-medium leading-tight text-[#171717] md:text-5xl">
-            How I can help bring your idea to life.
-          </h2>
-        </div>
+        <motion.h2
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.3 }}
+          className="max-w-2xl font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-4xl md:text-5xl"
+        >
+          What I build, and what I build it with.
+        </motion.h2>
 
-        <div className="mt-10 grid gap-5 md:mt-14 md:grid-cols-3">
-          {services.map(({ title, description, icon: Icon }) => (
-            <motion.article
-              key={title}
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.2 }}
-              className="group flex min-h-72 flex-col rounded-2xl border border-primary/10 bg-white p-6 shadow-sm md:p-7"
+        <div className="mt-12 divide-y divide-line border-y border-line md:mt-16">
+          {offerings.map((item) => (
+            <div
+              key={item.name}
+              className="grid gap-3 py-8 md:grid-cols-[0.95fr_1.45fr_1fr] md:items-baseline md:gap-8"
             >
-              <div className="flex items-start">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-lighter-primary text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                  <Icon
-                    size={23}
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-
-              <div className="mt-auto pt-10">
-                <h3 className="text-xl font-semibold leading-snug text-[#24211e]">
-                  {title}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-[#625c55]">
-                  {description}
-                </p>
-              </div>
-            </motion.article>
+              <h3 className="font-display text-2xl font-medium leading-snug text-ink">
+                {item.name}
+              </h3>
+              <p className="max-w-[65ch] text-base leading-relaxed text-ink md:text-lg">
+                {item.description}
+              </p>
+              <p className="text-base leading-relaxed text-slate">
+                {item.tools}
+              </p>
+            </div>
           ))}
         </div>
+
+        <p className="mt-8 max-w-[65ch] text-base leading-relaxed text-slate">
+          Day to day I also use Git, GitHub, Figma, Postman and VS Code.
+        </p>
       </div>
-    </motion.section>
+    </section>
   );
 };
 
