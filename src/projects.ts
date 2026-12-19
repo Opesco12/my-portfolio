@@ -95,7 +95,8 @@ export const myProjects: Project[] = [
   {
     slug: "reliance-asset-management-web-app",
     title: "Reliance Asset Management Web & App",
-    subtitle: "A digital asset management platform.",
+    subtitle:
+      "An investor portal and companion mobile app for Reliance Asset Management.",
     description:
       "Reliance Asset Management is a digital platform for investors to access and manage their asset portfolio online. It provides a login gateway into investment services from a Securities and Exchange Commission–regulated firm in Nigeria, with embedded chat guidance and compliance notices to help users sign in with confidence. The project also includes a companion mobile app built with Expo, delivering both web and mobile access for investors.",
     images: ["https://cdn.byteship.cloud/f/p_BsXtyz2w/reliance.png"],
@@ -108,7 +109,6 @@ export const myProjects: Project[] = [
     description:
       "Built with React Native using the Expo managed workflow, this personal finance management app helps users, especially students, manage their expenses and income. It includes budgeting, savings, income tracking, and expense tracking.",
     images: [
-      "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/campus.png",
       "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/campus.png",
       "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/campus_2.png",
     ],
