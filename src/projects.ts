@@ -12,6 +12,7 @@ export const myProjects: Project[] = [
       "https://cdn.byteship.cloud/f/p_BsXtyz2w/Screenshot%202026-09-27%20at%2000.01.37.png",
     ],
     technologies: ["typescript", "react", "react-native", "expo"],
+    stores: ["app-store", "google-play"],
     featured: true,
   },
   {

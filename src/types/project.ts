@@ -9,6 +9,7 @@ export type Project = {
   status?: string;
   cardImage?: string;
   theme?: "night" | "navy";
+  stores?: ("app-store" | "google-play")[];
   mobileApp?: boolean;
   expoUrl?: string;
   url?: string;
