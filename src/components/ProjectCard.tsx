@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 
+import { pillLight } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import type { Project } from "@/types/project";
 
 type ProjectCardProps = {
@@ -67,7 +69,12 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
             {project.subtitle}
           </p>
 
-          <span className="mt-8 inline-flex min-h-11 w-fit items-center rounded-full bg-cream px-5 py-2.5 text-sm font-medium text-night transition-colors duration-200 group-hover:bg-surface group-active:bg-line">
+          <span
+            className={cn(
+              pillLight,
+              "mt-8 w-fit px-5 py-2.5 text-sm group-hover:bg-surface group-active:bg-line",
+            )}
+          >
             View project →
           </span>
         </div>

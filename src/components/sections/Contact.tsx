@@ -6,6 +6,9 @@ import {
 } from "react";
 import { motion } from "framer-motion";
 
+import { pillLight } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+
 type ContactStatus = "idle" | "submitting" | "success" | "error";
 
 type ContactFields = {
@@ -324,7 +327,10 @@ const Contact = () => {
             <button
               type="submit"
               disabled={contactStatus === "submitting"}
-              className="inline-flex min-h-11 min-w-[10.5rem] items-center justify-center rounded-full bg-cream px-6 py-3 text-base font-medium text-night transition-colors duration-200 hover:bg-surface active:bg-line disabled:cursor-not-allowed disabled:opacity-65"
+              className={cn(
+                pillLight,
+                "min-w-[10.5rem] px-6 py-3 text-base disabled:cursor-not-allowed disabled:opacity-65",
+              )}
             >
               {contactStatus === "submitting" ? "Sending…" : "Send message"}
             </button>

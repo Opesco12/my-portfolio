@@ -5,6 +5,7 @@ import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import Contact from "@/components/sections/Contact";
 import ProjectCard from "@/components/ProjectCard";
+import { textLink } from "@/lib/styles";
 import { myProjects } from "@/projects";
 
 const featuredProjects = myProjects.filter((project) => project.featured);
@@ -50,7 +51,7 @@ const Home = () => {
           <div className="mt-12">
             <Link
               to="/projects"
-              className="inline-flex min-h-11 items-center text-base font-medium text-ink underline decoration-ink underline-offset-4 transition-colors duration-200 hover:text-slate hover:decoration-slate"
+              className={textLink}
             >
               View all projects
             </Link>

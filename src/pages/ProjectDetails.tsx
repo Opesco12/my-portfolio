@@ -14,6 +14,8 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import NotFound from "@/pages/NotFound";
+import { pillDark } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import { myProjects } from "@/projects";
 
 const technologyLabels: Record<string, string> = {
@@ -133,7 +135,7 @@ const ProjectDetails = () => {
               href={project.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-night px-6 py-3 text-sm font-medium text-cream transition-colors duration-200 hover:bg-navy active:bg-ink"
+              className={cn(pillDark, "w-fit gap-2 px-6 py-3 text-sm")}
             >
               View live project
               <ArrowUpRight
@@ -301,7 +303,7 @@ const ProjectDetails = () => {
                 href={project.url}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-night px-5 py-3 text-sm font-medium text-cream transition-colors duration-200 hover:bg-navy active:bg-ink"
+                className={cn(pillDark, "mt-8 w-full gap-2 px-5 py-3 text-sm")}
               >
                 View live project
                 <ArrowUpRight

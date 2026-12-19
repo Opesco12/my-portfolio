@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 
+import { pillDark, textLink } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+
 const NotFound = () => {
   return (
     <main className="bg-cream px-5 py-24 sm:px-8 md:py-32">
@@ -13,13 +16,13 @@ const NotFound = () => {
         <div className="mt-10 flex flex-wrap items-center gap-6">
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-night px-6 py-3 text-base font-medium text-cream transition-colors duration-200 hover:bg-navy active:bg-ink"
+            className={cn(pillDark, "px-6 py-3 text-base")}
           >
             Back to home
           </Link>
           <Link
             to="/projects"
-            className="inline-flex min-h-11 items-center text-base font-medium text-ink underline decoration-ink underline-offset-4 transition-colors duration-200 hover:text-slate hover:decoration-slate"
+            className={textLink}
           >
             See projects
           </Link>

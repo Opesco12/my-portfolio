@@ -3,6 +3,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
+import { pillDark, pillLight } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+
 const sectionIds = ["about", "services", "projects", "contact"];
 
 const navLinks = [
@@ -226,7 +229,7 @@ const Navbar = () => {
                 event.preventDefault();
                 scrollToSection("contact");
               }}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-night px-5 py-2.5 text-sm font-medium text-cream transition-colors duration-200 hover:bg-navy active:bg-ink"
+              className={cn(pillDark, "px-5 py-2.5 text-sm")}
             >
               Get in touch
             </a>
@@ -318,7 +321,7 @@ const Navbar = () => {
                     setIsMenuOpen(false);
                     scrollToSection("contact");
                   }}
-                  className="mt-10 inline-flex min-h-11 w-fit items-center justify-center rounded-full bg-cream px-6 py-3 text-base font-medium text-night transition-colors duration-200 hover:bg-surface active:bg-line"
+                  className={cn(pillLight, "mt-10 w-fit px-6 py-3 text-base")}
                 >
                   Get in touch
                 </a>
