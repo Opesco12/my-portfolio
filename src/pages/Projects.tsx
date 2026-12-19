@@ -25,6 +25,9 @@ const Projects = () => {
               key={project.slug}
               project={project}
               index={index}
+              isFullWidth={
+                myProjects.length % 2 === 1 && index === myProjects.length - 1
+              }
             />
           ))}
         </div>

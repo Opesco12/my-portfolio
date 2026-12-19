@@ -7,6 +7,7 @@ import type { Project } from "@/types/project";
 type ProjectCardProps = {
   project: Project;
   index: number;
+  isFullWidth?: boolean;
 };
 
 const formatStores = (stores?: Project["stores"]) => {
@@ -34,7 +35,11 @@ const getCardGroundClass = (index: number, theme?: "night" | "navy") => {
   return `${mobileGround} ${desktopGround}`;
 };
 
-const ProjectCard = ({ project, index }: ProjectCardProps) => {
+const ProjectCard = ({
+  project,
+  index,
+  isFullWidth = false,
+}: ProjectCardProps) => {
   const groundClass = getCardGroundClass(index, project.theme);
   const previewSrc = project.cardImage ?? project.images[0];
   const storeLabel = formatStores(project.stores);
@@ -43,12 +48,18 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
     <Link
       to={`/projects/${project.slug}`}
       data-surface="dark"
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-lg text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night lg:min-h-[420px] ${groundClass}`}
+      className={cn(
+        "group relative flex flex-col justify-between overflow-hidden rounded-lg text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night lg:min-h-[420px]",
+        isFullWidth && "md:col-span-2 md:min-h-[420px]",
+        groundClass,
+      )}
     >
       <div
-        className={`relative z-10 flex flex-1 flex-col p-8 sm:p-10 lg:w-[54%] lg:p-10 lg:pr-4 ${
-          storeLabel ? "justify-between" : "justify-end"
-        }`}
+        className={cn(
+          "relative z-10 flex flex-1 flex-col p-8 sm:p-10 lg:p-10 lg:pr-4",
+          isFullWidth ? "md:w-[46%] md:max-w-[30rem]" : "lg:w-[54%]",
+          storeLabel ? "justify-between" : "justify-end",
+        )}
       >
         {storeLabel && (
           <p className="mb-8 text-sm font-medium text-mist">{storeLabel}</p>
@@ -80,7 +91,14 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
         </div>
       </div>
 
-      <div className="relative mt-2 w-[88%] self-end pr-0 transition-transform duration-250 ease-out group-hover:-translate-y-2 motion-reduce:group-hover:translate-y-0 lg:pointer-events-none lg:absolute lg:-right-[10%] lg:-bottom-4 lg:mt-0 lg:w-[55%]">
+      <div
+        className={cn(
+          "relative mt-2 w-[88%] self-end pr-0 transition-transform duration-250 ease-out group-hover:-translate-y-2 motion-reduce:group-hover:translate-y-0",
+          isFullWidth
+            ? "md:pointer-events-none md:absolute md:-right-[4%] md:-bottom-4 md:mt-0 md:w-[52%] md:max-w-[540px]"
+            : "lg:pointer-events-none lg:absolute lg:-right-[10%] lg:-bottom-4 lg:mt-0 lg:w-[55%]",
+        )}
+      >
         {project.cardImage ? (
           <img
             src={previewSrc}
@@ -91,7 +109,12 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
             className="block h-auto w-full object-contain"
           />
         ) : (
-          <div className="overflow-hidden rounded-tl-md bg-surface lg:rounded-md">
+          <div
+            className={cn(
+              "overflow-hidden rounded-tl-md bg-surface",
+              isFullWidth ? "md:rounded-md" : "lg:rounded-md",
+            )}
+          >
             <img
               src={previewSrc}
               alt=""
