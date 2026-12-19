@@ -35,22 +35,23 @@
 @theme {
   /* Typography */
   --font-display: "Gambetta", Georgia, "Times New Roman", serif;
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans:
+    "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Core palette */
-  --color-night: #0B1530;
-  --color-navy: #14234A;
-  --color-cream: #F5F0E8;
-  --color-surface: #FFFFFF;
-  --color-line: #E6E1D8;
-  --color-mist: #A9B1C3;
-  --color-slate: #5C6170;
+  --color-night: #0b1530;
+  --color-navy: #14234a;
+  --color-cream: #f5f0e8;
+  --color-surface: #ffffff;
+  --color-line: #e6e1d8;
+  --color-mist: #a9b1c3;
+  --color-slate: #5c6170;
   --color-ink: #111111;
 
   /* Feedback colours on dark grounds (verified >= 4.5:1 on night & navy) */
-  --color-success: #86E5B0;
-  --color-error: #FCA5A5;
+  --color-success: #86e5b0;
+  --color-error: #fca5a5;
 
   /* Semantic tokens (also powering src/components/ui/*) */
   --color-background: var(--color-cream);
@@ -67,7 +68,7 @@
   --color-muted-foreground: var(--color-slate);
   --color-accent: var(--color-cream);
   --color-accent-foreground: var(--color-ink);
-  --color-destructive: #991B1B;
+  --color-destructive: #991b1b;
   --color-border: var(--color-line);
   --color-input: var(--color-slate);
   --color-ring: var(--color-night);

@@ -1,4 +1,9 @@
-import { useState, type ChangeEvent, type FocusEvent, type FormEvent } from "react";
+import {
+  useState,
+  type ChangeEvent,
+  type FocusEvent,
+  type FormEvent,
+} from "react";
 import { motion } from "framer-motion";
 
 type ContactStatus = "idle" | "submitting" | "success" | "error";
@@ -192,7 +197,9 @@ const Contact = () => {
                 autoComplete="name"
                 required
                 aria-invalid={Boolean(errors.name)}
-                aria-describedby={errors.name ? "contact-name-error" : undefined}
+                aria-describedby={
+                  errors.name ? "contact-name-error" : undefined
+                }
                 placeholder="Jane Okafor"
                 className={`mt-2 ${inputBaseClass} ${
                   errors.name ? "border-error" : "border-mist"
