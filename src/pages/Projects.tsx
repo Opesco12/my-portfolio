@@ -1,31 +1,35 @@
-import ProjectBox from "../components/ProjectBox";
+import { motion } from "framer-motion";
 
+import ProjectCard from "@/components/ProjectCard";
 import { myProjects } from "@/projects";
 
 const Projects = () => {
   return (
-    <section className="px-5 py-8 sm:px-8 md:py-12">
+    <main className="bg-cream px-5 py-16 sm:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary">
-          Selected Works
-        </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-slate-900 md:text-5xl">
+        <motion.h1
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
+          className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.025em] text-ink"
+        >
           Projects
-        </h1>
-        <p className="mt-4 max-w-2xl text-base text-slate-600 md:text-lg">
-          A closer look at products I have built, from concept to production.
+        </motion.h1>
+        <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-slate">
+          Products I’ve built across web and mobile, from concept to production.
         </p>
 
-        <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-2 md:gap-8">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 md:gap-8">
           {myProjects.map((project, index) => (
-            <ProjectBox
-              key={index}
+            <ProjectCard
+              key={project.slug}
               project={project}
+              index={index}
             />
           ))}
         </div>
       </div>
-    </section>
+    </main>
   );
 };
 

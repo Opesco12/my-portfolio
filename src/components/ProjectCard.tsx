@@ -1,0 +1,77 @@
+import { Link } from "react-router-dom";
+
+import type { Project } from "@/types/project";
+
+type ProjectCardProps = {
+  project: Project;
+  index: number;
+};
+
+const getCardGroundClass = (index: number, theme?: "night" | "navy") => {
+  if (theme === "night") return "bg-night";
+  if (theme === "navy") return "bg-navy";
+
+  const mobileGround = index % 2 === 0 ? "bg-night" : "bg-navy";
+  const row = Math.floor(index / 2);
+  const col = index % 2;
+  const desktopGround = (row + col) % 2 === 0 ? "md:bg-night" : "md:bg-navy";
+
+  return `${mobileGround} ${desktopGround}`;
+};
+
+const ProjectCard = ({ project, index }: ProjectCardProps) => {
+  const groundClass = getCardGroundClass(index, project.theme);
+  const previewSrc = project.cardImage ?? project.images[0];
+
+  return (
+    <Link
+      to={`/projects/${project.slug}`}
+      data-surface="dark"
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-[28px] text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night lg:min-h-[420px] ${groundClass}`}
+    >
+      <div className="relative z-10 flex flex-1 flex-col justify-end p-8 sm:p-10 lg:w-[54%] lg:p-10 lg:pr-4">
+        {project.status && (
+          <p className="mb-3 text-sm font-medium text-mist">{project.status}</p>
+        )}
+
+        <h3 className="font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.02em] text-cream sm:text-[2.25rem] xl:text-[2.5rem]">
+          {project.title}
+        </h3>
+
+        <p className="mt-4 max-w-[32ch] text-base leading-relaxed text-mist">
+          {project.subtitle}
+        </p>
+
+        <span className="mt-8 inline-flex min-h-11 w-fit items-center rounded-full bg-cream px-5 py-2.5 text-sm font-medium text-night transition-colors duration-200 group-hover:bg-surface group-active:bg-line">
+          View project →
+        </span>
+      </div>
+
+      <div className="relative mt-2 w-[88%] self-end pr-0 transition-transform duration-250 ease-out group-hover:-translate-y-2 motion-reduce:group-hover:translate-y-0 lg:pointer-events-none lg:absolute lg:-right-[10%] lg:-bottom-4 lg:mt-0 lg:w-[55%]">
+        {project.cardImage ? (
+          <img
+            src={previewSrc}
+            alt=""
+            loading="lazy"
+            width={640}
+            height={480}
+            className="block h-auto w-full object-contain"
+          />
+        ) : (
+          <div className="overflow-hidden rounded-tl-[16px] bg-surface lg:rounded-[16px]">
+            <img
+              src={previewSrc}
+              alt=""
+              loading="lazy"
+              width={640}
+              height={480}
+              className="aspect-[4/3] w-full object-cover object-top"
+            />
+          </div>
+        )}
+      </div>
+    </Link>
+  );
+};
+
+export default ProjectCard;
