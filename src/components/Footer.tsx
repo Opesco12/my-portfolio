@@ -1,137 +1,132 @@
 import { Github, Linkedin, Mail } from "lucide-react";
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+
+const navigationLinks = [
+  { label: "About", to: "/#about" },
+  { label: "Services", to: "/#services" },
+  { label: "Experience", to: "/#experience" },
+  { label: "Projects", to: "/projects" },
+  { label: "Contact", to: "/#contact" },
+];
 
 const Footer = () => {
   const year = new Date().getFullYear();
 
-  const navigationLinks = [
-    { label: "About", href: "/#about" },
-    { label: "Services", href: "/#services" },
-    { label: "Projects", href: "/projects" },
-    { label: "Contact", href: "/#contact" },
-  ];
-
   return (
-    <footer className="relative overflow-hidden border-t border-primary/10 bg-[#f6f2e9] px-5 sm:px-8">
-      <div className="relative mx-auto max-w-6xl pb-0 pt-10 md:pt-20">
-        <div className="relative z-10 grid gap-10 border-b border-primary/10 py-5 md:grid-cols-[1.5fr_0.7fr_1fr] md:gap-12 md:py-10">
+    <footer
+      data-surface="dark"
+      className="border-t border-line-night bg-navy px-5 py-16 text-white sm:px-8 md:py-24"
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="grid gap-12 md:grid-cols-[1.5fr_0.8fr_1fr]">
           <div>
-            <a
-              href="/#about"
-              className="inline-flex items-center text-primary gap-3 font-display text-2xl font-semibold "
+            <Link
+              to="/#about"
+              className="inline-flex min-h-11 items-center font-display text-2xl font-medium text-white transition-colors duration-200 hover:text-mist"
             >
               Emmanuel Oyeleke
-            </a>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-[#5f5a54]">
-              I build thoughtful web and mobile experiences that are clear,
-              dependable, and enjoyable to use.
+            </Link>
+            <p className="mt-3 max-w-sm text-base leading-relaxed text-mist">
+              Web and mobile applications built with React, React Native, and
+              TypeScript.
             </p>
 
-            <div className="mt-6 flex items-center gap-3">
-              <motion.a
+            <div
+              className="mt-6 flex items-center gap-2"
+              aria-label="Social links"
+            >
+              <a
                 href="https://github.com/Opesco12"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                whileHover={{ y: -2 }}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/15 text-[#4f4943] transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-white transition-colors duration-200 hover:text-mist"
               >
                 <Github
-                  size={16}
+                  size={20}
                   strokeWidth={1.8}
+                  aria-hidden="true"
                 />
-              </motion.a>
-              <motion.a
+              </a>
+              <a
                 href="https://x.com/Opesco123"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="X"
-                whileHover={{ y: -2 }}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/15 text-[#4f4943] transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-white transition-colors duration-200 hover:text-mist"
               >
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
-                  className="h-3.5 w-3.5 fill-current"
+                  className="h-[18px] w-[18px] fill-current"
                 >
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.967 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
                 </svg>
-              </motion.a>
-              <motion.a
+              </a>
+              <a
                 href="https://www.linkedin.com/in/emmanuel-oyeleke-330469320/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                whileHover={{ y: -2 }}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/15 text-[#4f4943] transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-white transition-colors duration-200 hover:text-mist"
               >
                 <Linkedin
-                  size={16}
+                  size={20}
                   strokeWidth={1.8}
+                  aria-hidden="true"
                 />
-              </motion.a>
-              <motion.a
+              </a>
+              <a
                 href="mailto:oyelekemmanuel@gmail.com"
                 aria-label="Email"
-                whileHover={{ y: -2 }}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/15 text-[#4f4943] transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-white transition-colors duration-200 hover:text-mist"
               >
                 <Mail
-                  size={16}
+                  size={20}
                   strokeWidth={1.8}
+                  aria-hidden="true"
                 />
-              </motion.a>
+              </a>
             </div>
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#292621]">
-              Explore
-            </p>
+            <p className="text-base font-medium text-white">Links</p>
             <nav
               aria-label="Footer navigation"
-              className="mt-5 flex flex-col items-start gap-3"
+              className="mt-4 flex flex-col items-start gap-1"
             >
               {navigationLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
-                  className="text-sm text-[#625c55] transition-colors hover:text-primary"
+                  to={link.to}
+                  className="inline-flex min-h-11 items-center text-base text-mist transition-colors duration-200 hover:text-white"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </nav>
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#292621]">
-              Get in touch
-            </p>
-            <p className="mt-5 max-w-xs text-sm leading-6 text-[#625c55]">
-              Have a role, project, or collaboration in mind? I&apos;d love to
-              hear about it.
+            <p className="text-base font-medium text-white">Direct email</p>
+            <p className="mt-4 max-w-xs text-base leading-relaxed text-mist">
+              Have a role, project, or collaboration in mind? Send an email any
+              time.
             </p>
             <a
               href="mailto:oyelekemmanuel@gmail.com"
-              className="mt-5 inline-flex border-b border-primary pb-1 text-sm font-medium text-primary transition-opacity hover:opacity-70"
+              className="mt-4 inline-flex min-h-11 items-center text-base font-medium text-white underline decoration-white underline-offset-4 transition-colors duration-200 hover:text-mist hover:decoration-mist"
             >
               oyelekemmanuel@gmail.com
             </a>
           </div>
         </div>
 
-        <div className="relative z-10 flex flex-col gap-2 pt-6 text-xs text-[#756e66] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-2 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Emmanuel Oyeleke. All rights reserved.</p>
           <p>Built by me.</p>
         </div>
-
-        <p
-          aria-hidden="true"
-          className="pointer-events-none mt-12 hidden select-none bg-gradient-to-b from-primary/[0.4] via-primary/[0.1] to-transparent bg-clip-text text-center font-display text-[clamp(7rem,18vw,17rem)] font-medium leading-[0.8] tracking-[-0.07em] text-transparent md:block"
-        >
-          Emmanuel
-        </p>
       </div>
     </footer>
   );

@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import QRCode from "react-qr-code";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
-import _ from "lodash";
-import { motion } from "framer-motion";
 
 import {
   Carousel,
@@ -15,7 +13,38 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
+import NotFound from "@/pages/NotFound";
+import { pillDark } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import { myProjects } from "@/projects";
+import { usePageMeta } from "@/lib/usePageMeta";
+import { notFoundMeta, projectMeta } from "@/seo";
+
+const technologyLabels: Record<string, string> = {
+  typescript: "TypeScript",
+  react: "React",
+  "react native": "React Native",
+  "react-native": "React Native",
+  expo: "Expo",
+  tailwind: "Tailwind CSS",
+  firebase: "Firebase",
+  postman: "Postman",
+  "google-maps": "Google Maps",
+  reanimated: "Reanimated",
+};
+
+const formatTechnology = (technology: string) =>
+  technologyLabels[technology.toLowerCase()] ?? technology;
+
+const formatTechnologiesSentence = (technologies: string[]) => {
+  const formatted = technologies.map(formatTechnology);
+  if (formatted.length === 0) return "";
+  if (formatted.length === 1) return `Built with ${formatted[0]}.`;
+  if (formatted.length === 2) {
+    return `Built with ${formatted[0]} and ${formatted[1]}.`;
+  }
+  return `Built with ${formatted.slice(0, -1).join(", ")} and ${formatted[formatted.length - 1]}.`;
+};
 
 const getProjectCategory = (technologies: string[], isMobile?: boolean) => {
   const normalizedTechnologies = technologies.map((technology) =>
@@ -27,26 +56,27 @@ const getProjectCategory = (technologies: string[], isMobile?: boolean) => {
     normalizedTechnologies.includes("react native") ||
     normalizedTechnologies.includes("react-native");
 
-  if (hasWeb && hasMobile) return "Web & Mobile Application";
-  if (hasMobile) return "Mobile Application";
-  return "Web Application";
+  if (hasWeb && hasMobile) return "Web and mobile application";
+  if (hasMobile) return "Mobile application";
+  return "Web application";
 };
 
 const ProjectDetails = () => {
   const [api, setApi] = useState<CarouselApi>();
   const [currentImage, setCurrentImage] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const navigate = useNavigate();
   const params = useParams();
 
   const project = useMemo(
-    () =>
-      myProjects.find(
-        (projectItem) =>
-          _.kebabCase(projectItem.title) === params.project,
-      ),
+    () => myProjects.find((projectItem) => projectItem.slug === params.project),
     [params.project],
   );
+
+  const pageMeta = useMemo(
+    () => (project ? projectMeta(project) : notFoundMeta),
+    [project],
+  );
+  usePageMeta(pageMeta);
 
   const projectIndex = project ? myProjects.indexOf(project) : -1;
   const nextProject =
@@ -55,12 +85,9 @@ const ProjectDetails = () => {
       : undefined;
 
   useEffect(() => {
-    if (!params.project) {
-      navigate("/", { replace: true });
-    } else if (!project) {
-      navigate("/projects", { replace: true });
-    }
-  }, [navigate, params.project, project]);
+    setCurrentImage(0);
+    setIsLightboxOpen(false);
+  }, [params.project]);
 
   useEffect(() => {
     if (!api) return;
@@ -76,7 +103,9 @@ const ProjectDetails = () => {
     };
   }, [api]);
 
-  if (!project) return null;
+  if (!project) {
+    return <NotFound />;
+  }
 
   const caseStudy = project.caseStudy;
   const category =
@@ -84,34 +113,23 @@ const ProjectDetails = () => {
     getProjectCategory(project.technologies, project.mobileApp);
 
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.45 }}
-      className="w-full px-5 py-10 sm:px-8 md:py-16"
-    >
+    <main className="w-full bg-white px-5 py-12 sm:px-8 md:py-16">
       <div className="mx-auto w-full max-w-6xl">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#625c55] transition-colors hover:text-primary"
+          className="inline-flex min-h-11 items-center gap-2 text-base font-medium text-slate transition-colors duration-200 hover:text-ink"
         >
-          <ArrowLeft
-            size={17}
-            strokeWidth={1.8}
-            aria-hidden="true"
-          />
+          <ArrowLeft size={18} strokeWidth={1.8} aria-hidden="true" />
           Back to all projects
         </Link>
 
-        <header className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+        <header className="mt-8 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-              {category}
-            </p>
-            <h1 className="mt-4 max-w-4xl font-display text-5xl font-medium leading-[0.98] tracking-[-0.035em] text-[#171717] sm:text-6xl md:text-7xl">
+            <h1 className="max-w-4xl font-display text-[clamp(2.5rem,6vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.025em] text-ink">
               {project.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#625c55]">
+            <p className="mt-4 text-base text-slate">{category}</p>
+            <p className="mt-6 max-w-[65ch] text-lg leading-relaxed text-ink">
               {project.subtitle}
             </p>
           </div>
@@ -121,22 +139,18 @@ const ProjectDetails = () => {
               href={project.url}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-dark-primary"
+              className={cn(pillDark, "w-fit gap-2 px-6 py-3 text-sm")}
             >
               View live project
-              <ArrowUpRight
-                size={18}
-                strokeWidth={1.8}
-                aria-hidden="true"
-                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
+              <ArrowUpRight size={18} strokeWidth={1.8} aria-hidden="true" />
             </a>
           )}
         </header>
 
         <section
           aria-label="Project gallery"
-          className="mt-12 overflow-hidden rounded-[2rem] border border-primary/10 bg-[#ead8cc] p-3 sm:p-5 md:mt-16 md:p-8"
+          data-surface="dark"
+          className="mt-12 overflow-hidden rounded-lg bg-navy p-4 sm:p-6 md:mt-16 md:p-8"
         >
           <Carousel
             setApi={setApi}
@@ -145,7 +159,7 @@ const ProjectDetails = () => {
           >
             <CarouselContent>
               {project.images.map((image, index) => (
-                <CarouselItem key={image}>
+                <CarouselItem key={`${image}-${index}`}>
                   <button
                     type="button"
                     onClick={() => {
@@ -153,11 +167,13 @@ const ProjectDetails = () => {
                       setIsLightboxOpen(true);
                     }}
                     aria-label={`Open ${project.title} screenshot ${index + 1}`}
-                    className="block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-white shadow-[0_20px_55px_rgba(75,46,29,0.16)]"
+                    className="block w-full cursor-zoom-in overflow-hidden rounded-md bg-surface"
                   >
                     <img
                       src={image}
                       alt={`${project.title} interface screenshot ${index + 1}`}
+                      width={1600}
+                      height={900}
                       className="aspect-[16/9] w-full object-contain"
                     />
                   </button>
@@ -167,13 +183,13 @@ const ProjectDetails = () => {
 
             {project.images.length > 1 && (
               <>
-                <CarouselPrevious className="left-3 border-primary/10 bg-white/90 md:left-5" />
-                <CarouselNext className="right-3 border-primary/10 bg-white/90 md:right-5" />
+                <CarouselPrevious className="left-3 size-11 border-0 bg-white text-night hover:bg-line active:bg-line md:left-5" />
+                <CarouselNext className="right-3 size-11 border-0 bg-white text-night hover:bg-line active:bg-line md:right-5" />
               </>
             )}
 
             {project.images.length > 1 && (
-              <div className="flex justify-center gap-2 pt-5">
+              <div className="mt-4 flex justify-center gap-1">
                 {project.images.map((_, index) => (
                   <button
                     key={index}
@@ -181,25 +197,29 @@ const ProjectDetails = () => {
                     aria-label={`Show screenshot ${index + 1}`}
                     aria-current={currentImage === index ? "true" : undefined}
                     onClick={() => api?.scrollTo(index)}
-                    className={`h-2 rounded-full transition-all ${
-                      currentImage === index
-                        ? "w-7 bg-primary"
-                        : "w-2 bg-primary/25 hover:bg-primary/50"
-                    }`}
-                  />
+                    className="flex h-11 w-11 items-center justify-center rounded-full"
+                  >
+                    <span
+                      className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
+                        currentImage === index
+                          ? "w-6 bg-white"
+                          : "w-2 bg-mist hover:bg-white"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             )}
           </Carousel>
         </section>
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20">
+        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
           <div className="space-y-14">
             <section>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+              <h2 className="font-display text-3xl font-medium leading-tight text-ink">
                 Overview
-              </p>
-              <p className="mt-5 text-xl leading-9 text-[#403b36] md:text-2xl md:leading-10">
+              </h2>
+              <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink md:text-xl">
                 {caseStudy?.overview ?? project.description}
               </p>
             </section>
@@ -207,14 +227,14 @@ const ProjectDetails = () => {
             {caseStudy && (
               <>
                 <section>
-                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+                  <h2 className="font-display text-3xl font-medium leading-tight text-ink">
                     Key features
-                  </p>
-                  <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
+                  </h2>
+                  <ul className="mt-6 divide-y divide-line border-y border-line">
                     {caseStudy.features.map((feature) => (
                       <li
                         key={feature}
-                        className="border-t border-primary/20 py-5 text-lg font-medium leading-7 text-[#403b36]"
+                        className="py-4 text-lg leading-relaxed text-ink"
                       >
                         {feature}
                       </li>
@@ -222,11 +242,14 @@ const ProjectDetails = () => {
                   </ul>
                 </section>
 
-                <section className="rounded-[2rem] bg-primary p-7 text-white md:p-10">
-                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-lighter-primary">
+                <section
+                  data-surface="dark"
+                  className="rounded-lg bg-night p-8 text-white md:p-10"
+                >
+                  <h2 className="font-display text-2xl font-medium text-mist">
                     Outcome
-                  </p>
-                  <p className="mt-5 font-display text-3xl font-medium leading-snug md:text-4xl">
+                  </h2>
+                  <p className="mt-4 max-w-[65ch] font-display text-2xl font-medium leading-snug text-white sm:text-3xl">
                     {caseStudy.outcome}
                   </p>
                 </section>
@@ -234,49 +257,42 @@ const ProjectDetails = () => {
             )}
           </div>
 
-          <aside className="h-fit rounded-2xl border border-primary/10 bg-white p-6 shadow-sm lg:sticky lg:top-28">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+          <aside className="h-fit rounded-lg bg-surface p-6 md:p-8 lg:sticky lg:top-28">
+            <h2 className="font-display text-2xl font-medium text-ink">
               Project details
-            </p>
+            </h2>
 
             <dl className="mt-6 space-y-6">
               {caseStudy?.role && (
                 <div>
-                  <dt className="text-xs uppercase tracking-[0.16em] text-[#8b8279]">
+                  <dt className="text-sm font-medium text-slate">
                     Project scope
                   </dt>
-                  <dd className="mt-1.5 font-medium leading-6 text-[#292621]">
+                  <dd className="mt-1 text-base leading-relaxed text-ink">
                     {caseStudy.role}
                   </dd>
                 </div>
               )}
 
               <div>
-                <dt className="text-xs uppercase tracking-[0.16em] text-[#8b8279]">
-                  Technologies
-                </dt>
-                <dd className="mt-3 flex flex-wrap gap-2">
-                  {project.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full bg-[#f6f2e9] px-3 py-1.5 text-xs font-medium capitalize text-[#5f5a54]"
-                    >
-                      {technology}
-                    </span>
-                  ))}
+                <dt className="text-sm font-medium text-slate">Technologies</dt>
+                <dd className="mt-1 text-base leading-relaxed text-ink">
+                  {formatTechnologiesSentence(project.technologies)}
                 </dd>
               </div>
             </dl>
 
             {project.mobileApp && project.expoUrl && (
-              <div className="mt-7 border-t border-primary/10 pt-7">
-                <QRCode
-                  size={256}
-                  style={{ height: "auto", maxWidth: "100%", width: "100%" }}
-                  value={project.expoUrl}
-                  viewBox="0 0 256 256"
-                />
-                <p className="mt-3 text-center text-sm text-[#625c55]">
+              <div className="mt-8 border-t border-line pt-8">
+                <div className="rounded-md bg-surface p-2">
+                  <QRCode
+                    size={256}
+                    style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+                    value={project.expoUrl}
+                    viewBox="0 0 256 256"
+                  />
+                </div>
+                <p className="mt-3 text-center text-sm text-slate">
                   Scan to open in Expo Go
                 </p>
               </div>
@@ -287,35 +303,29 @@ const ProjectDetails = () => {
                 href={project.url}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-dark-primary"
+                className={cn(pillDark, "mt-8 w-full gap-2 px-5 py-3 text-sm")}
               >
                 View live project
-                <ArrowUpRight
-                  size={17}
-                  aria-hidden="true"
-                />
+                <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             )}
           </aside>
         </div>
 
         {nextProject && (
-          <section className="mt-20 border-t border-primary/10 pt-10 md:mt-28 md:pt-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <section className="mt-20 md:mt-28">
+            <h2 className="font-display text-2xl font-medium text-slate">
               Next project
-            </p>
+            </h2>
             <Link
-              to={`/projects/${_.kebabCase(nextProject.title)}`}
-              className="group mt-5 flex items-end justify-between gap-6"
+              to={`/projects/${nextProject.slug}`}
+              className="group mt-4 flex items-center justify-between gap-6 py-2"
             >
-              <span className="max-w-4xl font-display text-4xl font-medium leading-tight text-[#171717] transition-colors group-hover:text-primary sm:text-5xl md:text-6xl">
+              <span className="max-w-4xl font-display text-3xl font-medium leading-tight text-ink transition-colors duration-200 group-hover:text-slate sm:text-5xl">
                 {nextProject.title}
               </span>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 md:h-14 md:w-14">
-                <ArrowUpRight
-                  size={22}
-                  aria-hidden="true"
-                />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-night text-white transition-colors duration-200 group-hover:bg-navy md:h-14 md:w-14">
+                <ArrowUpRight size={22} aria-hidden="true" />
               </span>
             </Link>
           </section>
@@ -328,7 +338,7 @@ const ProjectDetails = () => {
         close={() => setIsLightboxOpen(false)}
         slides={project.images.map((image) => ({ src: image }))}
       />
-    </motion.main>
+    </main>
   );
 };
 

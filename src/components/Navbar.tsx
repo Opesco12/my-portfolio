@@ -1,21 +1,29 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-const sectionIds = ["about", "skills", "services", "projects", "contact"];
+import { pillDark, pillLight } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+
+const sectionIds = ["about", "services", "experience", "projects", "contact"];
 
 const navLinks = [
   { name: "About", id: "about", href: "/#about" },
-  { name: "Skills", id: "skills", href: "/#skills" },
   { name: "Services", id: "services", href: "/#services" },
+  { name: "Experience", id: "experience", href: "/#experience" },
   { name: "Projects", id: "projects", href: "/#projects" },
 ];
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("about");
+  const [activeSection, setActiveSection] = useState("");
+  const navRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const openButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const wasMenuOpenRef = useRef(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -31,7 +39,7 @@ const Navbar = () => {
       const element = document.getElementById(sectionId);
       if (!element) return;
 
-      const navbarOffset = 88;
+      const navbarOffset = 84;
       const top = element.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({ top: top - navbarOffset, behavior: "smooth" });
     },
@@ -57,7 +65,7 @@ const Navbar = () => {
       animationFrame = requestAnimationFrame(() => {
         const probePosition =
           window.scrollY + Math.min(window.innerHeight * 0.35, 320);
-        let currentSection = sectionIds[0];
+        let currentSection = "";
 
         sectionIds.forEach((id) => {
           const section = document.getElementById(id);
@@ -95,34 +103,73 @@ const Navbar = () => {
 
     const animationFrame = requestAnimationFrame(() => scrollToSection(hash));
     return () => cancelAnimationFrame(animationFrame);
-  }, [location.hash, location.pathname, scrollToSection]);
+  }, [location.hash, location.key, location.pathname, scrollToSection]);
 
   useEffect(() => {
     setIsMenuOpen(false);
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    if (!isMenuOpen) return;
+    const navElement = navRef.current;
+    const pageContent = document.getElementById("page-content");
 
-    const previousOverflow = document.body.style.overflow;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsMenuOpen(false);
-    };
+    if (isMenuOpen) {
+      wasMenuOpenRef.current = true;
+      const previousOverflow = document.body.style.overflow;
 
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", closeOnEscape);
+      navElement?.setAttribute("inert", "");
+      pageContent?.setAttribute("inert", "");
 
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", closeOnEscape);
-    };
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          setIsMenuOpen(false);
+          return;
+        }
+
+        if (event.key !== "Tab" || !menuRef.current) return;
+
+        const focusable = Array.from(
+          menuRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      };
+
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
+      requestAnimationFrame(() => closeButtonRef.current?.focus());
+
+      return () => {
+        navElement?.removeAttribute("inert");
+        pageContent?.removeAttribute("inert");
+        document.body.style.overflow = previousOverflow;
+        window.removeEventListener("keydown", handleKeyDown);
+      };
+    }
+
+    if (wasMenuOpenRef.current) {
+      wasMenuOpenRef.current = false;
+      openButtonRef.current?.focus();
+    }
   }, [isMenuOpen]);
 
   const activeLink = location.pathname.startsWith("/projects")
     ? "projects"
     : location.pathname === "/"
       ? activeSection
-      : "about";
+      : "";
 
   const handleHomeClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (location.pathname !== "/") return;
@@ -134,11 +181,10 @@ const Navbar = () => {
   return (
     <>
       <nav
+        ref={navRef}
         aria-label="Main navigation"
-        className={`sticky top-0 z-50 border-b px-5 py-3 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 sm:px-8 ${
-          isScrolled
-            ? "border-primary/10 bg-[#f6f2e9]/85 shadow-[0_10px_35px_rgba(75,46,29,0.09)] backdrop-blur-xl"
-            : "border-transparent bg-[#f6f2e9]"
+        className={`sticky top-0 z-50 border-b bg-white px-5 py-3 transition-colors duration-200 sm:px-8 ${
+          isScrolled ? "border-line" : "border-transparent"
         }`}
       >
         <div className="mx-auto grid w-full max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-4">
@@ -146,12 +192,12 @@ const Navbar = () => {
             to="/"
             onClick={handleHomeClick}
             aria-label="Go to the top of the homepage"
-            className="inline-flex h-11 items-center rounded-xl px-3 font-mono text-xl font-bold tracking-[-0.12em] text-primary transition-colors hover:bg-primary hover:text-white"
+            className="inline-flex min-h-11 items-center rounded-sm px-2 font-mono text-lg font-bold tracking-[-0.06em] text-ink transition-opacity duration-200 hover:opacity-70"
           >
-            {"< / >"}
+            {"</>"}
           </Link>
 
-          <ul className="mx-auto hidden items-center gap-1 rounded-full p-1 md:flex">
+          <ul className="mx-auto hidden items-center gap-8 md:flex">
             {navLinks.map((link) => {
               const isActive = activeLink === link.id;
 
@@ -164,10 +210,10 @@ const Navbar = () => {
                       event.preventDefault();
                       scrollToSection(link.id);
                     }}
-                    className={`block rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
+                    className={`inline-flex min-h-11 items-center text-base font-medium transition-colors duration-200 ${
                       isActive
-                        ? "bg-primary text-white shadow-sm"
-                        : "text-[#514b45] hover:bg-primary/8 hover:text-primary"
+                        ? "text-ink underline decoration-ink decoration-2 underline-offset-4"
+                        : "text-slate hover:text-ink"
                     }`}
                   >
                     {link.name}
@@ -184,28 +230,20 @@ const Navbar = () => {
                 event.preventDefault();
                 scrollToSection("contact");
               }}
-              className={`group inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors ${
-                activeLink === "contact"
-                  ? "bg-dark-primary"
-                  : "bg-primary hover:bg-dark-primary"
-              }`}
+              className={cn(pillDark, "px-5 py-2.5 text-sm")}
             >
-              Let&apos;s talk
-              <ArrowUpRight
-                size={17}
-                strokeWidth={1.9}
-                aria-hidden="true"
-                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
+              Get in touch
             </a>
           </div>
 
           <button
+            ref={openButtonRef}
             type="button"
             onClick={() => setIsMenuOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={isMenuOpen}
-            className="flex h-11 w-11 items-center justify-center justify-self-end rounded-full border border-primary/15 bg-white/60 text-[#292621] transition-colors hover:bg-primary hover:text-white md:hidden"
+            aria-controls="mobile-navigation-menu"
+            className="flex h-11 w-11 items-center justify-center justify-self-end rounded-sm border border-slate text-ink transition-colors duration-200 hover:bg-surface active:bg-line md:hidden"
           >
             <Menu
               size={22}
@@ -218,33 +256,40 @@ const Navbar = () => {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ duration: 0.32, ease: "easeInOut" }}
-            className="fixed inset-0 z-[100] bg-[#241710] px-5 py-3 text-white sm:px-8 md:hidden"
+            ref={menuRef}
+            id="mobile-navigation-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
+            data-surface="dark"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.24, ease: "easeOut" }}
+            className="fixed inset-0 z-[100] bg-night px-5 py-3 text-white sm:px-8 md:hidden"
           >
             <div className="mx-auto flex h-full max-w-6xl flex-col">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xl font-bold tracking-[-0.12em] text-light-primary">
-                  {"< / >"}
+                <span className="inline-flex min-h-11 items-center px-2 font-mono text-lg font-bold tracking-[-0.06em] text-white">
+                  {"</>"}
                 </span>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white hover:text-[#241710]"
+                  className="flex h-11 w-11 items-center justify-center rounded-sm border border-mist text-white transition-colors duration-200 hover:bg-navy active:bg-navy"
                 >
                   <X
-                    size={23}
+                    size={22}
                     aria-hidden="true"
                   />
                 </button>
               </div>
 
               <div className="flex flex-1 flex-col justify-center">
-                <ul className="space-y-2">
-                  {navLinks.map((link, index) => {
+                <ul className="space-y-4">
+                  {navLinks.map((link) => {
                     const isActive = activeLink === link.id;
 
                     return (
@@ -257,16 +302,13 @@ const Navbar = () => {
                             setIsMenuOpen(false);
                             scrollToSection(link.id);
                           }}
-                          className={`flex items-center justify-between border-b py-4 font-display text-3xl transition-colors ${
+                          className={`inline-flex min-h-11 items-center py-2 font-display text-4xl font-medium leading-tight text-white transition-colors duration-200 hover:text-mist ${
                             isActive
-                              ? "border-light-primary text-light-primary"
-                              : "border-white/15 text-white hover:text-light-primary"
+                              ? "underline decoration-white decoration-2 underline-offset-4"
+                              : ""
                           }`}
                         >
-                          <span>{link.name}</span>
-                          <span className="font-sans text-xs text-white/45">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
+                          {link.name}
                         </a>
                       </li>
                     );
@@ -280,13 +322,9 @@ const Navbar = () => {
                     setIsMenuOpen(false);
                     scrollToSection("contact");
                   }}
-                  className="mt-9 inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-white"
+                  className={cn(pillLight, "mt-10 w-fit px-6 py-3 text-base")}
                 >
-                  Let&apos;s talk
-                  <ArrowUpRight
-                    size={17}
-                    aria-hidden="true"
-                  />
+                  Get in touch
                 </a>
               </div>
             </div>

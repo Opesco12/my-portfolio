@@ -4,50 +4,61 @@ import {
   Route,
   Outlet,
 } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
 
 import "./App.css";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import ProjectDetails from "./pages/ProjectDetails";
+import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 
-function App() {
-  const Layout = () => (
-    <div className="bg-white">
-      <Navbar />
-      <div className="min-h-screen m-auto">
+const Layout = () => (
+  <div className="min-h-screen bg-white text-ink">
+    <Navbar />
+    <div id="page-content">
+      <div className="min-h-screen">
         <Outlet />
       </div>
       <Footer />
     </div>
-  );
+  </div>
+);
+
+function App() {
   return (
-    <Router>
-      <ScrollToTop />
-      <Routes>
-        <Route
-          path="/"
-          element={<Layout />}
-        >
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <ScrollToTop />
+        <Routes>
           <Route
-            index
-            element={<Home />}
-          />
-          <Route
-            path="/projects"
-            element={<Projects />}
-          />
-          <Route
-            path="/projects/:project"
-            element={<ProjectDetails />}
-          />
-        </Route>
-      </Routes>
-      <Analytics />
-    </Router>
+            path="/"
+            element={<Layout />}
+          >
+            <Route
+              index
+              element={<Home />}
+            />
+            <Route
+              path="/projects"
+              element={<Projects />}
+            />
+            <Route
+              path="/projects/:project"
+              element={<ProjectDetails />}
+            />
+            <Route
+              path="*"
+              element={<NotFound />}
+            />
+          </Route>
+        </Routes>
+        <Analytics />
+      </Router>
+    </MotionConfig>
   );
 }
 

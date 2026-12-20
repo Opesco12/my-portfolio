@@ -6,10 +6,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
-    <title>Emmanuel Oyeleke | Web &amp; Mobile Developer</title>
+    <!-- The page placeholders below are filled per page at build time from
+         src/seo.ts (see vite.config.ts). -->
+    <title>__PAGE_TITLE__</title>
     <meta
       name="description"
-      content="Portfolio of Emmanuel Oyeleke, a software developer building thoughtful web and mobile applications."
+      content="__PAGE_DESCRIPTION__"
     />
     <meta
       name="author"
@@ -17,15 +19,24 @@
     />
     <meta
       name="robots"
-      content="index, follow, max-image-preview:large"
+      content="__PAGE_ROBOTS__"
     />
     <meta
       name="theme-color"
-      content="#f6f2e9"
+      content="#FFFFFF"
     />
     <link
       rel="canonical"
-      href="__SITE_URL__/"
+      href="__PAGE_URL__"
+    />
+    <link
+      rel="icon"
+      href="/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/apple-touch-icon.png"
     />
 
     <!-- Social previews -->
@@ -43,23 +54,23 @@
     />
     <meta
       property="og:title"
-      content="Emmanuel Oyeleke | Web &amp; Mobile Developer"
+      content="__PAGE_TITLE__"
     />
     <meta
       property="og:description"
-      content="I build thoughtful web and mobile applications that are clear, dependable, and enjoyable to use."
+      content="__PAGE_DESCRIPTION__"
     />
     <meta
       property="og:url"
-      content="__SITE_URL__/"
+      content="__PAGE_URL__"
     />
     <meta
       property="og:image"
-      content="__SITE_URL__/og-image.png"
+      content="__PAGE_IMAGE__"
     />
     <meta
       property="og:image:secure_url"
-      content="__SITE_URL__/og-image.png"
+      content="__PAGE_IMAGE__"
     />
     <meta
       property="og:image:type"
@@ -67,15 +78,15 @@
     />
     <meta
       property="og:image:width"
-      content="3360"
+      content="1200"
     />
     <meta
       property="og:image:height"
-      content="2100"
+      content="630"
     />
     <meta
       property="og:image:alt"
-      content="The hero section of Emmanuel Oyeleke's web and mobile development portfolio"
+      content="__PAGE_IMAGE_ALT__"
     />
 
     <meta
@@ -88,97 +99,84 @@
     />
     <meta
       name="twitter:title"
-      content="Emmanuel Oyeleke | Web &amp; Mobile Developer"
+      content="__PAGE_TITLE__"
     />
     <meta
       name="twitter:description"
-      content="I build thoughtful web and mobile applications."
+      content="__PAGE_DESCRIPTION__"
     />
     <meta
       name="twitter:image"
-      content="__SITE_URL__/og-image.png"
+      content="__PAGE_IMAGE__"
     />
     <meta
       name="twitter:image:alt"
-      content="The hero section of Emmanuel Oyeleke's web and mobile development portfolio"
+      content="__PAGE_IMAGE_ALT__"
     />
 
+    <!-- Tells Google who this site is about, so a search for the name can
+         be matched to this person and their profiles. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Emmanuel Oyeleke",
-        "url": "__SITE_URL__/",
-        "jobTitle": "Software Developer",
-        "email": "mailto:oyelekemmanuel@gmail.com",
-        "sameAs": [
-          "https://github.com/Opesco12",
-          "https://x.com/Opesco123",
-          "https://www.linkedin.com/in/emmanuel-oyeleke-330469320/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "url": "__SITE_URL__/",
+            "name": "Emmanuel Oyeleke",
+            "publisher": { "@id": "__SITE_URL__/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "__SITE_URL__/#person",
+            "name": "Emmanuel Oyeleke",
+            "givenName": "Emmanuel",
+            "familyName": "Oyeleke",
+            "url": "__SITE_URL__/",
+            "image": "__SITE_URL__/emmanuel-oyeleke.jpg",
+            "jobTitle": "Software Developer",
+            "description": "Software developer in Lagos, Nigeria, building web and mobile apps with React, React Native and TypeScript.",
+            "email": "mailto:oyelekemmanuel@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Lagos",
+              "addressCountry": "NG"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Plethora Technologies"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "University of Ilorin"
+            },
+            "knowsAbout": [
+              "React",
+              "React Native",
+              "TypeScript",
+              "Expo",
+              "Node.js",
+              "Web development",
+              "Mobile app development"
+            ],
+            "sameAs": [
+              "https://github.com/Opesco12",
+              "https://x.com/Opesco123",
+              "https://www.linkedin.com/in/emmanuel-oyeleke-330469320/"
+            ]
+          }
         ]
       }
     </script>
 
-    <!-- Google Fonts -->
-
     <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
+      rel="preload"
+      href="/src/assets/fonts/Gambetta-Medium.woff2"
+      as="font"
+      type="font/woff2"
       crossorigin
     />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-
-    <!--  -->
-
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
-      rel="stylesheet"
-    />
-
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap"
-      rel="stylesheet"
-    />
-    <!-- End of Google fonts -->
   </head>
   <body>
     <div id="root"></div>
