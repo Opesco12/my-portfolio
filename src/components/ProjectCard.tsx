@@ -1,8 +1,12 @@
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 import { pillLight } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/project";
+import { reveal } from "@/lib/motion";
+
+const MotionLink = motion.create(Link);
 
 type ProjectCardProps = {
   project: Project;
@@ -45,11 +49,12 @@ const ProjectCard = ({
   const storeLabel = formatStores(project.stores);
 
   return (
-    <Link
+    <MotionLink
+      {...reveal(index % 2 === 1 ? 0.08 : 0)}
       to={`/projects/${project.slug}`}
       data-surface="dark"
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-lg text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night lg:min-h-[420px]",
+        "group relative flex flex-col justify-between overflow-hidden rounded-lg text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night lg:min-h-[420px]",
         isFullWidth && "md:col-span-2 md:min-h-[420px]",
         groundClass,
       )}
@@ -72,7 +77,7 @@ const ProjectCard = ({
             </p>
           )}
 
-          <h3 className="font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.02em] text-cream sm:text-[2.25rem] xl:text-[2.5rem]">
+          <h3 className="font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.02em] text-white sm:text-[2.25rem] xl:text-[2.5rem]">
             {project.title}
           </h3>
 
@@ -126,7 +131,7 @@ const ProjectCard = ({
           </div>
         )}
       </div>
-    </Link>
+    </MotionLink>
   );
 };
 

@@ -6,11 +6,12 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { pillDark, pillLight } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
-const sectionIds = ["about", "services", "projects", "contact"];
+const sectionIds = ["about", "services", "experience", "projects", "contact"];
 
 const navLinks = [
   { name: "About", id: "about", href: "/#about" },
   { name: "Services", id: "services", href: "/#services" },
+  { name: "Experience", id: "experience", href: "/#experience" },
   { name: "Projects", id: "projects", href: "/#projects" },
 ];
 
@@ -182,7 +183,7 @@ const Navbar = () => {
       <nav
         ref={navRef}
         aria-label="Main navigation"
-        className={`sticky top-0 z-50 border-b bg-cream px-5 py-3 transition-colors duration-200 sm:px-8 ${
+        className={`sticky top-0 z-50 border-b bg-white px-5 py-3 transition-colors duration-200 sm:px-8 ${
           isScrolled ? "border-line" : "border-transparent"
         }`}
       >
@@ -265,11 +266,11 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.24, ease: "easeOut" }}
-            className="fixed inset-0 z-[100] bg-night px-5 py-3 text-cream sm:px-8 md:hidden"
+            className="fixed inset-0 z-[100] bg-night px-5 py-3 text-white sm:px-8 md:hidden"
           >
             <div className="mx-auto flex h-full max-w-6xl flex-col">
               <div className="flex items-center justify-between">
-                <span className="inline-flex min-h-11 items-center px-2 font-mono text-lg font-bold tracking-[-0.06em] text-cream">
+                <span className="inline-flex min-h-11 items-center px-2 font-mono text-lg font-bold tracking-[-0.06em] text-white">
                   {"</>"}
                 </span>
                 <button
@@ -277,7 +278,7 @@ const Navbar = () => {
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="flex h-11 w-11 items-center justify-center rounded-sm border border-mist text-cream transition-colors duration-200 hover:bg-navy active:bg-navy"
+                  className="flex h-11 w-11 items-center justify-center rounded-sm border border-mist text-white transition-colors duration-200 hover:bg-navy active:bg-navy"
                 >
                   <X
                     size={22}
@@ -301,9 +302,9 @@ const Navbar = () => {
                             setIsMenuOpen(false);
                             scrollToSection(link.id);
                           }}
-                          className={`inline-flex min-h-11 items-center py-2 font-display text-4xl font-medium leading-tight text-cream transition-colors duration-200 hover:text-mist ${
+                          className={`inline-flex min-h-11 items-center py-2 font-display text-4xl font-medium leading-tight text-white transition-colors duration-200 hover:text-mist ${
                             isActive
-                              ? "underline decoration-cream decoration-2 underline-offset-4"
+                              ? "underline decoration-white decoration-2 underline-offset-4"
                               : ""
                           }`}
                         >

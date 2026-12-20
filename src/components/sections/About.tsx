@@ -1,22 +1,17 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin } from "lucide-react";
 
-import emmanuelPortrait from "@/assets/emmanuel-portrait.png";
+import emmanuelPortrait from "@/assets/emmanuel-portrait.webp";
 import Highlight from "@/components/Highlight";
 import { pillDark, textLink } from "@/lib/styles";
 import { cn } from "@/lib/utils";
+import { reveal } from "@/lib/motion";
 
 const socialLinks = [
   {
     label: "GitHub",
     href: "https://github.com/Opesco12",
-    icon: (
-      <Github
-        size={20}
-        strokeWidth={1.8}
-        aria-hidden="true"
-      />
-    ),
+    icon: <Github size={20} strokeWidth={1.8} aria-hidden="true" />,
   },
   {
     label: "X",
@@ -34,20 +29,14 @@ const socialLinks = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/emmanuel-oyeleke-330469320/",
-    icon: (
-      <Linkedin
-        size={20}
-        strokeWidth={1.8}
-        aria-hidden="true"
-      />
-    ),
+    icon: <Linkedin size={20} strokeWidth={1.8} aria-hidden="true" />,
   },
 ];
 
 const About = () => {
   return (
     <>
-      <section className="bg-cream px-5 py-16 sm:px-8 md:py-24 lg:py-32">
+      <section className="bg-white px-5 py-16 sm:px-8 md:py-24 lg:py-32">
         <motion.div
           className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16"
           initial={{ opacity: 0, y: 12 }}
@@ -55,10 +44,10 @@ const About = () => {
           transition={{ duration: 0.28, ease: "easeOut" }}
         >
           <div>
-            <p className="font-display text-xl font-medium text-slate sm:text-2xl">
-              Hi, I’m Emmanuel,
-            </p>
-            <h1 className="mt-3 max-w-4xl font-display text-[clamp(2.5rem,5.5vw,4.25rem)] font-medium leading-[1.18] tracking-[-0.025em] text-ink">
+            <h1 className="max-w-4xl font-display text-[clamp(2.5rem,5.5vw,4.25rem)] font-medium leading-[1.18] tracking-[-0.025em] text-ink">
+              <span className="mb-6 block text-[clamp(1.75rem,3.2vw,2.75rem)] leading-tight tracking-[-0.02em] text-slate">
+                Hi, I’m <span className="font-normal text-ink italic">Emmanuel</span>,
+              </span>
               I build web and mobile apps for{" "}
               <Highlight>investment and fintech teams</Highlight>.
             </h1>
@@ -70,10 +59,7 @@ const About = () => {
               >
                 Email me
               </a>
-              <a
-                href="#projects"
-                className={textLink}
-              >
+              <a href="#projects" className={textLink}>
                 See my work
               </a>
             </div>
@@ -100,8 +86,10 @@ const About = () => {
           <img
             src={emmanuelPortrait}
             alt="Portrait of Emmanuel Oyeleke"
-            width={640}
-            height={640}
+            width={800}
+            height={800}
+            fetchPriority="high"
+            decoding="async"
             className="aspect-square w-full max-w-sm rounded-md object-cover lg:max-w-none"
           />
         </motion.div>
@@ -109,23 +97,24 @@ const About = () => {
 
       <section
         id="about"
-        className="bg-surface px-5 py-16 sm:px-8 md:py-24"
+        className="scroll-mt-[84px] border-t border-line bg-surface px-5 py-16 sm:px-8 md:py-24"
       >
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-[1.1fr_0.9fr] md:gap-x-16 md:gap-y-10">
           <motion.h2
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            viewport={{ once: true, amount: 0.3 }}
+            {...reveal()}
             className="font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-4xl md:text-5xl"
           >
             Developer by day, chess player and keyboardist after hours.
           </motion.h2>
-          <p className="max-w-[65ch] text-lg leading-relaxed text-slate md:col-start-2 md:row-start-2">
+          <motion.p
+            {...reveal(0.08)}
+            className="max-w-[65ch] text-lg leading-relaxed text-slate md:col-start-2 md:row-start-2"
+          >
             I’m a software developer who turns product ideas into working web
-            and mobile applications. When I’m not coding, you’ll usually find me
-            at a chessboard or playing the keyboard.
-          </p>
+            and mobile applications. I’m based in Lagos, and I’ve been building
+            for four years. When I’m not coding, you’ll usually find me at a
+            chessboard or playing the keyboard.
+          </motion.p>
         </div>
       </section>
     </>

@@ -5,8 +5,6 @@ import {
   ExpoIcon,
   ExpressIcon,
   FirebaseIcon,
-  GitIcon,
-  GithubIcon,
   MongodbIcon,
   MysqlIcon,
   PostgresqlIcon,
@@ -18,6 +16,7 @@ import {
   TypescriptIcon,
   VercelIcon,
 } from "@/components/skillIcons";
+import { reveal, stagger } from "@/lib/motion";
 
 type Tool = {
   name: string;
@@ -69,38 +68,27 @@ const offerings: Offering[] = [
       { name: "Vercel", Icon: VercelIcon },
     ],
   },
-  {
-    name: "Version control",
-    description:
-      "Clean commit history, focused pull requests and code that is easy to review.",
-    tools: [
-      { name: "Git", Icon: GitIcon },
-      { name: "GitHub", Icon: GithubIcon },
-    ],
-  },
 ];
 
 const Services = () => {
   return (
     <section
       id="services"
-      className="bg-cream px-5 py-16 sm:px-8 md:py-24"
+      className="scroll-mt-[84px] border-t border-line bg-white px-5 py-16 sm:px-8 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <motion.h2
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-          viewport={{ once: true, amount: 0.3 }}
+          {...reveal()}
           className="max-w-2xl font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-4xl md:text-5xl"
         >
           What I build, and what I build it with.
         </motion.h2>
 
         <div className="mt-12 divide-y divide-line border-y border-line md:mt-16">
-          {offerings.map((item) => (
-            <div
+          {offerings.map((item, index) => (
+            <motion.div
               key={item.name}
+              {...reveal(stagger(index))}
               className="grid gap-3 py-8 md:grid-cols-[0.95fr_1.45fr_1fr] md:items-baseline md:gap-8"
             >
               <h3 className="font-display text-2xl font-medium leading-snug text-ink">
@@ -113,10 +101,7 @@ const Services = () => {
                 {item.tools.map(({ name, Icon }, index) => (
                   <Fragment key={name}>
                     {index > 0 && (
-                      <li
-                        aria-hidden="true"
-                        className="text-slate/60"
-                      >
+                      <li aria-hidden="true" className="text-slate/60">
                         ·
                       </li>
                     )}
@@ -127,7 +112,7 @@ const Services = () => {
                   </Fragment>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

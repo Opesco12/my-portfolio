@@ -105,7 +105,7 @@ const ProjectDetails = () => {
     getProjectCategory(project.technologies, project.mobileApp);
 
   return (
-    <main className="w-full bg-cream px-5 py-12 sm:px-8 md:py-16">
+    <main className="w-full bg-white px-5 py-12 sm:px-8 md:py-16">
       <div className="mx-auto w-full max-w-6xl">
         <Link
           to="/projects"
@@ -183,8 +183,8 @@ const ProjectDetails = () => {
 
             {project.images.length > 1 && (
               <>
-                <CarouselPrevious className="left-3 size-11 border-0 bg-cream text-night hover:bg-surface active:bg-line md:left-5" />
-                <CarouselNext className="right-3 size-11 border-0 bg-cream text-night hover:bg-surface active:bg-line md:right-5" />
+                <CarouselPrevious className="left-3 size-11 border-0 bg-white text-night hover:bg-line active:bg-line md:left-5" />
+                <CarouselNext className="right-3 size-11 border-0 bg-white text-night hover:bg-line active:bg-line md:right-5" />
               </>
             )}
 
@@ -202,8 +202,8 @@ const ProjectDetails = () => {
                     <span
                       className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
                         currentImage === index
-                          ? "w-6 bg-cream"
-                          : "w-2 bg-mist hover:bg-cream"
+                          ? "w-6 bg-white"
+                          : "w-2 bg-mist hover:bg-white"
                       }`}
                     />
                   </button>
@@ -244,12 +244,12 @@ const ProjectDetails = () => {
 
                 <section
                   data-surface="dark"
-                  className="rounded-lg bg-night p-8 text-cream md:p-10"
+                  className="rounded-lg bg-night p-8 text-white md:p-10"
                 >
                   <h2 className="font-display text-2xl font-medium text-mist">
                     Outcome
                   </h2>
-                  <p className="mt-4 max-w-[65ch] font-display text-2xl font-medium leading-snug text-cream sm:text-3xl">
+                  <p className="mt-4 max-w-[65ch] font-display text-2xl font-medium leading-snug text-white sm:text-3xl">
                     {caseStudy.outcome}
                   </p>
                 </section>
@@ -327,7 +327,7 @@ const ProjectDetails = () => {
               <span className="max-w-4xl font-display text-3xl font-medium leading-tight text-ink transition-colors duration-200 group-hover:text-slate sm:text-5xl">
                 {nextProject.title}
               </span>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-night text-cream transition-colors duration-200 group-hover:bg-navy md:h-14 md:w-14">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-night text-white transition-colors duration-200 group-hover:bg-navy md:h-14 md:w-14">
                 <ArrowUpRight
                   size={22}
                   aria-hidden="true"

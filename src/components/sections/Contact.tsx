@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 
 import { pillLight } from "@/lib/styles";
 import { cn } from "@/lib/utils";
+import { reveal } from "@/lib/motion";
 
 type ContactStatus = "idle" | "submitting" | "success" | "error";
 
@@ -143,31 +144,32 @@ const Contact = () => {
   };
 
   const inputBaseClass =
-    "w-full rounded-sm border bg-navy px-4 py-3 text-base text-cream placeholder:text-mist transition-colors duration-200";
+    "w-full rounded-sm border bg-navy px-4 py-3 text-base text-white placeholder:text-mist transition-colors duration-200";
 
   return (
     <section
       id="contact"
       data-surface="dark"
-      className="bg-night px-5 py-16 text-cream sm:px-8 md:py-24"
+      className="scroll-mt-[84px] bg-night px-5 py-16 text-white sm:px-8 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl">
           <motion.h2
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            viewport={{ once: true, amount: 0.3 }}
-            className="font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-cream sm:text-4xl md:text-5xl"
+            {...reveal()}
+            className="font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-white sm:text-4xl md:text-5xl"
           >
             Tell me about your project.
           </motion.h2>
-          <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-mist">
+          <motion.p
+            {...reveal(0.08)}
+            className="mt-4 max-w-[65ch] text-lg leading-relaxed text-mist"
+          >
             Roles, freelance work or collaborations. I reply by email.
-          </p>
+          </motion.p>
         </div>
 
-        <form
+        <motion.form
+          {...reveal(0.12)}
           onSubmit={handleSubmit}
           noValidate
           className="mt-12 max-w-3xl space-y-6"
@@ -186,7 +188,7 @@ const Contact = () => {
             <div>
               <label
                 htmlFor="contact-name"
-                className="block text-sm font-medium text-cream"
+                className="block text-sm font-medium text-white"
               >
                 Name
               </label>
@@ -209,10 +211,7 @@ const Contact = () => {
                 }`}
               />
               {errors.name && (
-                <p
-                  id="contact-name-error"
-                  className="mt-2 text-sm text-error"
-                >
+                <p id="contact-name-error" className="mt-2 text-sm text-error">
                   {errors.name}
                 </p>
               )}
@@ -221,7 +220,7 @@ const Contact = () => {
             <div>
               <label
                 htmlFor="contact-email"
-                className="block text-sm font-medium text-cream"
+                className="block text-sm font-medium text-white"
               >
                 Email
               </label>
@@ -245,10 +244,7 @@ const Contact = () => {
                 }`}
               />
               {errors.email && (
-                <p
-                  id="contact-email-error"
-                  className="mt-2 text-sm text-error"
-                >
+                <p id="contact-email-error" className="mt-2 text-sm text-error">
                   {errors.email}
                 </p>
               )}
@@ -258,7 +254,7 @@ const Contact = () => {
           <div>
             <label
               htmlFor="contact-subject"
-              className="block text-sm font-medium text-cream"
+              className="block text-sm font-medium text-white"
             >
               Subject
             </label>
@@ -280,10 +276,7 @@ const Contact = () => {
               }`}
             />
             {errors.subject && (
-              <p
-                id="contact-subject-error"
-                className="mt-2 text-sm text-error"
-              >
+              <p id="contact-subject-error" className="mt-2 text-sm text-error">
                 {errors.subject}
               </p>
             )}
@@ -292,7 +285,7 @@ const Contact = () => {
           <div>
             <label
               htmlFor="contact-message"
-              className="block text-sm font-medium text-cream"
+              className="block text-sm font-medium text-white"
             >
               Message
             </label>
@@ -314,10 +307,7 @@ const Contact = () => {
               }`}
             />
             {errors.message && (
-              <p
-                id="contact-message-error"
-                className="mt-2 text-sm text-error"
-              >
+              <p id="contact-message-error" className="mt-2 text-sm text-error">
                 {errors.message}
               </p>
             )}
@@ -336,10 +326,7 @@ const Contact = () => {
             </button>
           </div>
 
-          <div
-            aria-live="polite"
-            className="min-h-6 text-base"
-          >
+          <div aria-live="polite" className="min-h-6 text-base">
             {contactStatus === "success" && (
               <p className="font-medium text-success">
                 Your message has been sent. I’ll reply by email.
@@ -350,7 +337,7 @@ const Contact = () => {
                 Your message could not be sent. Try again or{" "}
                 <a
                   href="mailto:oyelekemmanuel@gmail.com"
-                  className="text-cream underline underline-offset-4 transition-colors duration-200 hover:text-mist"
+                  className="text-white underline underline-offset-4 transition-colors duration-200 hover:text-mist"
                 >
                   email me directly
                 </a>
@@ -358,7 +345,7 @@ const Contact = () => {
               </p>
             )}
           </div>
-        </form>
+        </motion.form>
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const NotFound = () => {
   return (
-    <main className="bg-cream px-5 py-24 sm:px-8 md:py-32">
+    <main className="bg-white px-5 py-24 sm:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
         <h1 className="max-w-3xl font-display text-[clamp(2.5rem,6vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.025em] text-ink">
           This page isn’t here.

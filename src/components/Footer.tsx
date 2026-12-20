@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 const navigationLinks = [
   { label: "About", to: "/#about" },
   { label: "Services", to: "/#services" },
+  { label: "Experience", to: "/#experience" },
   { label: "Projects", to: "/projects" },
   { label: "Contact", to: "/#contact" },
 ];
@@ -14,14 +15,14 @@ const Footer = () => {
   return (
     <footer
       data-surface="dark"
-      className="border-t border-line-night bg-navy px-5 py-16 text-cream sm:px-8 md:py-24"
+      className="border-t border-line-night bg-navy px-5 py-16 text-white sm:px-8 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 md:grid-cols-[1.5fr_0.8fr_1fr]">
           <div>
             <Link
               to="/#about"
-              className="inline-flex min-h-11 items-center font-display text-2xl font-medium text-cream transition-colors duration-200 hover:text-mist"
+              className="inline-flex min-h-11 items-center font-display text-2xl font-medium text-white transition-colors duration-200 hover:text-mist"
             >
               Emmanuel Oyeleke
             </Link>
@@ -39,7 +40,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="flex h-11 w-11 items-center justify-center rounded-sm text-cream transition-colors duration-200 hover:text-mist"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-white transition-colors duration-200 hover:text-mist"
               >
                 <Github
                   size={20}
@@ -52,7 +53,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="X"
-                className="flex h-11 w-11 items-center justify-center rounded-sm text-cream transition-colors duration-200 hover:text-mist"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-white transition-colors duration-200 hover:text-mist"
               >
                 <svg
                   aria-hidden="true"
@@ -67,7 +68,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-11 w-11 items-center justify-center rounded-sm text-cream transition-colors duration-200 hover:text-mist"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-white transition-colors duration-200 hover:text-mist"
               >
                 <Linkedin
                   size={20}
@@ -78,7 +79,7 @@ const Footer = () => {
               <a
                 href="mailto:oyelekemmanuel@gmail.com"
                 aria-label="Email"
-                className="flex h-11 w-11 items-center justify-center rounded-sm text-cream transition-colors duration-200 hover:text-mist"
+                className="flex h-11 w-11 items-center justify-center rounded-sm text-white transition-colors duration-200 hover:text-mist"
               >
                 <Mail
                   size={20}
@@ -90,7 +91,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <p className="text-base font-medium text-cream">Links</p>
+            <p className="text-base font-medium text-white">Links</p>
             <nav
               aria-label="Footer navigation"
               className="mt-4 flex flex-col items-start gap-1"
@@ -99,7 +100,7 @@ const Footer = () => {
                 <Link
                   key={link.label}
                   to={link.to}
-                  className="inline-flex min-h-11 items-center text-base text-mist transition-colors duration-200 hover:text-cream"
+                  className="inline-flex min-h-11 items-center text-base text-mist transition-colors duration-200 hover:text-white"
                 >
                   {link.label}
                 </Link>
@@ -108,14 +109,14 @@ const Footer = () => {
           </div>
 
           <div>
-            <p className="text-base font-medium text-cream">Direct email</p>
+            <p className="text-base font-medium text-white">Direct email</p>
             <p className="mt-4 max-w-xs text-base leading-relaxed text-mist">
               Have a role, project, or collaboration in mind? Send an email any
               time.
             </p>
             <a
               href="mailto:oyelekemmanuel@gmail.com"
-              className="mt-4 inline-flex min-h-11 items-center text-base font-medium text-cream underline decoration-cream underline-offset-4 transition-colors duration-200 hover:text-mist hover:decoration-mist"
+              className="mt-4 inline-flex min-h-11 items-center text-base font-medium text-white underline decoration-white underline-offset-4 transition-colors duration-200 hover:text-mist hover:decoration-mist"
             >
               oyelekemmanuel@gmail.com
             </a>

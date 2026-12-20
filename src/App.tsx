@@ -17,7 +17,7 @@ import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 
 const Layout = () => (
-  <div className="min-h-screen bg-cream text-ink">
+  <div className="min-h-screen bg-white text-ink">
     <Navbar />
     <div id="page-content">
       <div className="min-h-screen">

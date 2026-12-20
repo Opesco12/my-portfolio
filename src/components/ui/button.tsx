@@ -12,10 +12,10 @@ const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground hover:bg-secondary active:bg-ink",
         outline:
-          "border border-slate bg-surface text-ink hover:bg-cream active:bg-line",
+          "border border-slate bg-surface text-ink hover:bg-line/60 active:bg-line",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-primary active:bg-ink",
-        ghost: "text-ink hover:bg-cream active:bg-line",
+        ghost: "text-ink hover:bg-line/60 active:bg-line",
         link: "text-ink underline underline-offset-4 hover:text-slate",
       },
       size: {
