@@ -17,6 +17,8 @@ import NotFound from "@/pages/NotFound";
 import { pillDark } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import { myProjects } from "@/projects";
+import { usePageMeta } from "@/lib/usePageMeta";
+import { notFoundMeta, projectMeta } from "@/seo";
 
 const technologyLabels: Record<string, string> = {
   typescript: "TypeScript",
@@ -70,6 +72,12 @@ const ProjectDetails = () => {
     [params.project],
   );
 
+  const pageMeta = useMemo(
+    () => (project ? projectMeta(project) : notFoundMeta),
+    [project],
+  );
+  usePageMeta(pageMeta);
+
   const projectIndex = project ? myProjects.indexOf(project) : -1;
   const nextProject =
     projectIndex >= 0
@@ -111,11 +119,7 @@ const ProjectDetails = () => {
           to="/projects"
           className="inline-flex min-h-11 items-center gap-2 text-base font-medium text-slate transition-colors duration-200 hover:text-ink"
         >
-          <ArrowLeft
-            size={18}
-            strokeWidth={1.8}
-            aria-hidden="true"
-          />
+          <ArrowLeft size={18} strokeWidth={1.8} aria-hidden="true" />
           Back to all projects
         </Link>
 
@@ -138,11 +142,7 @@ const ProjectDetails = () => {
               className={cn(pillDark, "w-fit gap-2 px-6 py-3 text-sm")}
             >
               View live project
-              <ArrowUpRight
-                size={18}
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
+              <ArrowUpRight size={18} strokeWidth={1.8} aria-hidden="true" />
             </a>
           )}
         </header>
@@ -306,10 +306,7 @@ const ProjectDetails = () => {
                 className={cn(pillDark, "mt-8 w-full gap-2 px-5 py-3 text-sm")}
               >
                 View live project
-                <ArrowUpRight
-                  size={17}
-                  aria-hidden="true"
-                />
+                <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             )}
           </aside>
@@ -328,10 +325,7 @@ const ProjectDetails = () => {
                 {nextProject.title}
               </span>
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-night text-white transition-colors duration-200 group-hover:bg-navy md:h-14 md:w-14">
-                <ArrowUpRight
-                  size={22}
-                  aria-hidden="true"
-                />
+                <ArrowUpRight size={22} aria-hidden="true" />
               </span>
             </Link>
           </section>

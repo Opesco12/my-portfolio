@@ -2,8 +2,12 @@ import { motion } from "framer-motion";
 
 import ProjectCard from "@/components/ProjectCard";
 import { myProjects } from "@/projects";
+import { usePageMeta } from "@/lib/usePageMeta";
+import { projectsMeta } from "@/seo";
 
 const Projects = () => {
+  usePageMeta(projectsMeta);
+
   return (
     <main className="bg-white px-5 py-16 sm:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">

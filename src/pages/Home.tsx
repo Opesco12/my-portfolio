@@ -9,10 +9,14 @@ import ProjectCard from "@/components/ProjectCard";
 import { textLink } from "@/lib/styles";
 import { myProjects } from "@/projects";
 import { reveal } from "@/lib/motion";
+import { usePageMeta } from "@/lib/usePageMeta";
+import { homeMeta } from "@/seo";
 
 const featuredProjects = myProjects.filter((project) => project.featured);
 
 const Home = () => {
+  usePageMeta(homeMeta);
+
   return (
     <main>
       <About />
