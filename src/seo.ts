@@ -3,10 +3,12 @@
 // Google and link previews see them without running JavaScript) and by
 // the app (usePageMeta keeps them right while navigating).
 
-import { myProjects } from "./projects";
+// Extensions are explicit so scripts/generate-og-images.mjs can load this
+// file with plain Node.
+import { myProjects } from "./projects.ts";
 import type { Project } from "./types/project";
 
-export const SITE_URL = "https://emmanuel-oyeleke.vercel.app";
+export const SITE_URL = "https://emmanuel.swifty.ng";
 export const SITE_NAME = "Emmanuel Oyeleke";
 
 export type PageMeta = {

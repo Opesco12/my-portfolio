@@ -20,6 +20,9 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { myProjects } from "../src/projects.ts";
+import { SITE_URL } from "../src/seo.ts";
+
+const siteHost = new URL(SITE_URL).host;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(root, "public", "og");
@@ -71,7 +74,7 @@ const page = (body) => `<!doctype html>
 const homeCard = () =>
   page(`
   <div class="text" style="width: 520px;">
-    <div class="site">emmanuel-oyeleke.vercel.app</div>
+    <div class="site">${siteHost}</div>
     <div>
       <div class="name" style="font-size: 84px; line-height: 1.02;">Emmanuel<br />Oyeleke</div>
       <p class="lede" style="margin-top: 28px;">Software developer building web and mobile apps.</p>
@@ -89,7 +92,7 @@ const projectCard = (project, image) =>
       <div class="name" style="font-size: ${project.title.length > 28 ? 52 : 60}px; line-height: 1.05;">${escapeHtml(project.title)}</div>
       <p class="lede" style="margin-top: 20px; font-size: 26px;">${escapeHtml(project.subtitle)}</p>
     </div>
-    <div class="site">emmanuel-oyeleke.vercel.app</div>
+    <div class="site">${siteHost}</div>
   </div>
   ${
     image
