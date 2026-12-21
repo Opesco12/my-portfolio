@@ -7,13 +7,84 @@ export const myProjects: Project[] = [
     subtitle: "A digital asset management platform for web and mobile.",
     description:
       "Pathway Asset Management is a digital platform for investors to access and manage their asset portfolio online. It opens with a login flow into investment services from a Securities and Exchange Commission–regulated firm in Nigeria, and includes embedded chat guidance and compliance notices to help users sign in with confidence. In addition to the web portal, the project includes a companion mobile app built with Expo, launched on both the Google Play Store and Apple App Store.",
+    cardCover: "/projects/pathway-mobile.webp",
     images: [
+      "/projects/pathway-mobile.webp",
       "https://cdn.byteship.cloud/f/p_BsXtyz2w/Screenshot%202026-09-27%20at%2017.38.36.png",
       "https://cdn.byteship.cloud/f/p_BsXtyz2w/Screenshot%202026-09-27%20at%2000.01.37.png",
     ],
     technologies: ["typescript", "react", "react-native", "expo"],
     stores: ["app-store", "google-play"],
     featured: true,
+  },
+  {
+    slug: "utlam-mobile",
+    title: "UTLAM Mobile",
+    subtitle: "An investment and wallet app for UTL Asset Management.",
+    description:
+      "UTLAM Mobile lets investors with UTL Asset Management invest, fund a wallet, track their portfolio and review transaction history from their phone, on iOS and Android. The app is built with React Native and Expo, backed by a Node.js and Express service that adds QoreID identity verification to customer onboarding. It also has OneSignal push notifications and an accompanying web application, and ships through Expo EAS builds, App Store releases and over-the-air updates.",
+    cardCover: "/projects/utlam-mobile.webp",
+    images: [
+      "/projects/utlam-mobile.webp",
+      "/projects/utlam-mobile-invest-profile.webp",
+      "/projects/utlam-mobile-login.webp",
+    ],
+    technologies: [
+      "typescript",
+      "react-native",
+      "expo",
+      "react",
+      "node",
+      "express",
+      "onesignal",
+    ],
+    stores: ["app-store", "google-play"],
+    mobileApp: true,
+    featured: true,
+    caseStudy: {
+      category: "Mobile and web application",
+      role: "Mobile development, KYC integration and release management",
+      overview:
+        "UTL Asset Management needed its investment products on investors’ phones. UTLAM Mobile brings investing, wallet funding, portfolio tracking and transaction history into one iOS and Android app, with a web application alongside it.",
+      outcome:
+        "Investors can sign up, verify their identity and manage their investments from their phone, while new releases reach them through the app stores and over-the-air updates.",
+      features: [
+        "Investment products and portfolio tracking",
+        "Wallet funding and transaction history",
+        "QoreID identity verification during onboarding, through a Node.js and Express service",
+        "Push notifications with OneSignal",
+        "Builds, App Store releases and over-the-air updates with Expo EAS",
+      ],
+    },
+  },
+  {
+    slug: "orchard",
+    title: "Orchard",
+    subtitle: "A wallet and investment app from Plethora Technologies.",
+    description:
+      "Orchard is a mobile app for iOS and Android, built at Plethora Technologies, that brings a wallet and investing together. Users fund their wallet from a dedicated account number, send money, invest, track their portfolio and browse featured opportunities such as commercial papers. It is built with React Native and Expo, with push notifications through OneSignal.",
+    status: "Coming soon",
+    cardImage: "/projects/orchard-phone.webp",
+    images: ["/projects/orchard.webp"],
+    technologies: ["typescript", "react-native", "expo", "onesignal"],
+    mobileApp: true,
+    featured: true,
+    caseStudy: {
+      category: "Mobile application",
+      role: "Mobile development with React Native and Expo",
+      overview:
+        "Orchard puts a wallet and investments in one place. From the home screen, users can add or send money, move into investments, check their portfolio and transactions, and pick from featured opportunities.",
+      outcome:
+        "Orchard is in development and will launch on the App Store and Google Play.",
+      features: [
+        "Wallet funding from a dedicated account number, and sending money",
+        "Investment products and portfolio tracking",
+        "Featured opportunities, such as commercial papers from partner firms",
+        "Referral invites and story-style updates on the home screen",
+        "Transaction history",
+        "Push notifications with OneSignal",
+      ],
+    },
   },
   {
     slug: "yonmis-gloss",
@@ -62,7 +133,6 @@ export const myProjects: Project[] = [
       "https://expo.dev/preview/update?message=add+unilorin+logo&updateRuntimeVersion=1.0.0&createdAt=2025-08-06T15%3A14%3A06.016Z&slug=CISSA&projectId=78caa94b-cbe4-4587-ae49-e9854764d342&group=b32bceef-b51a-434a-b046-ce68539d6fdf",
     url: "https://expo.dev/preview/update?message=add+unilorin+logo&updateRuntimeVersion=1.0.0&createdAt=2025-08-06T15%3A14%3A06.016Z&slug=CISSA&projectId=78caa94b-cbe4-4587-ae49-e9854764d342&group=b32bceef-b51a-434a-b046-ce68539d6fdf",
     mobileApp: true,
-    featured: true,
   },
   {
     slug: "ethikavest-investment-dashboard",
@@ -77,7 +147,6 @@ export const myProjects: Project[] = [
       "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/ethikavest_1.png",
     ],
     technologies: ["typescript", "react native", "expo", "postman"],
-    featured: true,
   },
   {
     slug: "swifty-ng-landing-page",
