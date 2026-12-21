@@ -31,6 +31,9 @@ const technologyLabels: Record<string, string> = {
   postman: "Postman",
   "google-maps": "Google Maps",
   reanimated: "Reanimated",
+  node: "Node.js",
+  express: "Express",
+  onesignal: "OneSignal",
 };
 
 const formatTechnology = (technology: string) =>
@@ -77,6 +80,13 @@ const ProjectDetails = () => {
     [project],
   );
   usePageMeta(pageMeta);
+
+  // Projects with a cover mockup show a 4:3 gallery. Their own mockups
+  // (kept under /projects/) fill each slide; web screenshots sit padded
+  // inside it.
+  const hasMockups = Boolean(project?.cardCover);
+  const isMockup = (image: string) =>
+    hasMockups && image.startsWith("/projects/");
 
   const projectIndex = project ? myProjects.indexOf(project) : -1;
   const nextProject =
@@ -150,7 +160,11 @@ const ProjectDetails = () => {
         <section
           aria-label="Project gallery"
           data-surface="dark"
-          className="mt-12 overflow-hidden rounded-lg bg-navy p-4 sm:p-6 md:mt-16 md:p-8"
+          className={cn(
+            "mt-12 overflow-hidden rounded-lg bg-navy md:mt-16",
+            // Mockups bring their own background, so they fill the gallery.
+            hasMockups ? "p-0" : "p-4 sm:p-6 md:p-8",
+          )}
         >
           <Carousel
             setApi={setApi}
@@ -167,14 +181,28 @@ const ProjectDetails = () => {
                       setIsLightboxOpen(true);
                     }}
                     aria-label={`Open ${project.title} screenshot ${index + 1}`}
-                    className="block w-full cursor-zoom-in overflow-hidden rounded-md bg-surface"
+                    className={cn(
+                      "block w-full cursor-zoom-in overflow-hidden",
+                      hasMockups ? "aspect-[4/3]" : "rounded-md bg-surface",
+                      hasMockups &&
+                        !isMockup(image) &&
+                        "flex items-center p-4 sm:p-6 md:p-8",
+                    )}
                   >
                     <img
                       src={image}
                       alt={`${project.title} interface screenshot ${index + 1}`}
                       width={1600}
-                      height={900}
-                      className="aspect-[16/9] w-full object-contain"
+                      height={isMockup(image) ? 1200 : 900}
+                      className={cn(
+                        "w-full",
+                        isMockup(image)
+                          ? "h-full object-cover"
+                          : "aspect-[16/9] object-contain",
+                        hasMockups &&
+                          !isMockup(image) &&
+                          "rounded-md bg-surface",
+                      )}
                     />
                   </button>
                 </CarouselItem>

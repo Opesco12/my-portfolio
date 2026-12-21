@@ -155,15 +155,41 @@ const reachable = async (url) => {
   }
 };
 
+// Images under public/ (paths starting with "/") are read from disk.
+const resolveImage = async (src) => {
+  if (!src) return null;
+  if (src.startsWith("/")) {
+    const file = path.join(root, "public", src);
+    return existsSync(file) ? pathToFileURL(file).href : null;
+  }
+  return (await reachable(src)) ? src : null;
+};
+
+// A project with a cover mockup gets it full-bleed, with the text over its
+// left side, like its card on the site.
+const coverCard = (project, cover) =>
+  page(`
+  <img src="${escapeHtml(cover)}" alt="" style="position: absolute; inset: 0; width: 1200px; height: 630px; object-fit: cover; object-position: right center;" />
+  <div class="text" style="width: 500px;">
+    <div class="name" style="font-size: 28px;">Emmanuel Oyeleke</div>
+    <div>
+      <div class="name" style="font-size: 60px; line-height: 1.05;">${escapeHtml(project.title)}</div>
+      <p class="lede" style="margin-top: 20px; font-size: 26px; color: rgba(255,255,255,.9);">${escapeHtml(project.subtitle)}</p>
+    </div>
+    <div class="site" style="color: rgba(255,255,255,.9);">${siteHost}</div>
+  </div>
+`);
+
 const jobs = [{ name: "home", html: homeCard() }];
 for (const project of myProjects) {
-  const image = project.cardImage ?? project.images[0];
-  const usable = image && (await reachable(image));
-  if (!usable) console.warn(`No screenshot for ${project.slug}, text only`);
-  jobs.push({
-    name: project.slug,
-    html: projectCard(project, usable ? image : null),
-  });
+  const cover = await resolveImage(project.cardCover);
+  if (cover) {
+    jobs.push({ name: project.slug, html: coverCard(project, cover) });
+    continue;
+  }
+  const image = await resolveImage(project.cardImage ?? project.images[0]);
+  if (!image) console.warn(`No screenshot for ${project.slug}, text only`);
+  jobs.push({ name: project.slug, html: projectCard(project, image) });
 }
 
 mkdirSync(outDir, { recursive: true });

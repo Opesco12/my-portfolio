@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
+import { AppStoreIcon, GooglePlayIcon } from "@/components/skillIcons";
 import { pillLight } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/project";
@@ -47,6 +48,11 @@ const ProjectCard = ({
   const groundClass = getCardGroundClass(index, project.theme);
   const previewSrc = project.cardImage ?? project.images[0];
   const storeLabel = formatStores(project.stores);
+  // A cover is a finished 4:3 mockup with its own background. From xl up
+  // the card is 4:3 too, so the cover fills it with the text over its left
+  // side; below that (and on full-width cards) it sits above the text.
+  const cover = project.cardCover;
+  const secondaryText = cover ? "text-white/90" : "text-mist";
 
   return (
     <MotionLink
@@ -56,18 +62,50 @@ const ProjectCard = ({
       className={cn(
         "group relative flex flex-col justify-between overflow-hidden rounded-lg text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night lg:min-h-[420px]",
         isFullWidth && "md:col-span-2 md:min-h-[420px]",
-        groundClass,
+        cover ? "bg-night" : groundClass,
       )}
     >
+      {cover && (
+        <div
+          className={cn(
+            "overflow-hidden",
+            !isFullWidth && "xl:absolute xl:inset-0",
+          )}
+        >
+          <img
+            src={cover}
+            alt=""
+            loading="lazy"
+            width={1600}
+            height={1200}
+            className={cn(
+              "aspect-square w-full object-cover object-right sm:aspect-[4/3] transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100",
+              !isFullWidth && "xl:aspect-auto xl:h-full",
+            )}
+          />
+        </div>
+      )}
+
       <div
         className={cn(
           "relative z-10 flex flex-1 flex-col p-8 sm:p-10 lg:p-10 lg:pr-4",
-          isFullWidth ? "md:w-[46%] md:max-w-[30rem]" : "lg:w-[54%]",
+          cover
+            ? !isFullWidth && "xl:w-[50%]"
+            : isFullWidth
+              ? "md:w-[46%] md:max-w-[30rem]"
+              : "lg:w-[54%]",
           storeLabel ? "justify-between" : "justify-end",
         )}
       >
         {storeLabel && (
-          <p className="mb-8 text-sm font-medium text-mist">{storeLabel}</p>
+          <div role="img" aria-label={storeLabel} className="mb-8 flex gap-3">
+            {project.stores?.includes("app-store") && (
+              <AppStoreIcon className="size-8" />
+            )}
+            {project.stores?.includes("google-play") && (
+              <GooglePlayIcon className="size-8" />
+            )}
+          </div>
         )}
 
         <div>
@@ -81,7 +119,12 @@ const ProjectCard = ({
             {project.title}
           </h3>
 
-          <p className="mt-4 max-w-[32ch] text-base leading-relaxed text-mist">
+          <p
+            className={cn(
+              "mt-4 max-w-[32ch] text-base leading-relaxed",
+              secondaryText,
+            )}
+          >
             {project.subtitle}
           </p>
 
@@ -96,41 +139,43 @@ const ProjectCard = ({
         </div>
       </div>
 
-      <div
-        className={cn(
-          "relative mt-2 w-[88%] self-end pr-0 transition-transform duration-250 ease-out group-hover:-translate-y-2 motion-reduce:group-hover:translate-y-0",
-          isFullWidth
-            ? "md:pointer-events-none md:absolute md:-right-[4%] md:-bottom-4 md:mt-0 md:w-[52%] md:max-w-[540px]"
-            : "lg:pointer-events-none lg:absolute lg:-right-[10%] lg:-bottom-4 lg:mt-0 lg:w-[55%]",
-        )}
-      >
-        {project.cardImage ? (
-          <img
-            src={previewSrc}
-            alt=""
-            loading="lazy"
-            width={640}
-            height={480}
-            className="block h-auto w-full object-contain"
-          />
-        ) : (
-          <div
-            className={cn(
-              "overflow-hidden rounded-tl-md bg-surface",
-              isFullWidth ? "md:rounded-md" : "lg:rounded-md",
-            )}
-          >
+      {!cover && (
+        <div
+          className={cn(
+            "relative mt-2 w-[88%] self-end pr-0 transition-transform duration-250 ease-out group-hover:-translate-y-2 motion-reduce:group-hover:translate-y-0",
+            isFullWidth
+              ? "md:pointer-events-none md:absolute md:-right-[4%] md:-bottom-4 md:mt-0 md:w-[52%] md:max-w-[540px]"
+              : "lg:pointer-events-none lg:absolute lg:-right-[10%] lg:-bottom-4 lg:mt-0 lg:w-[55%]",
+          )}
+        >
+          {project.cardImage ? (
             <img
               src={previewSrc}
               alt=""
               loading="lazy"
               width={640}
               height={480}
-              className="aspect-[4/3] w-full object-cover object-top"
+              className="block h-auto w-full object-contain"
             />
-          </div>
-        )}
-      </div>
+          ) : (
+            <div
+              className={cn(
+                "overflow-hidden rounded-tl-md bg-surface",
+                isFullWidth ? "md:rounded-md" : "lg:rounded-md",
+              )}
+            >
+              <img
+                src={previewSrc}
+                alt=""
+                loading="lazy"
+                width={640}
+                height={480}
+                className="aspect-[4/3] w-full object-cover object-top"
+              />
+            </div>
+          )}
+        </div>
+      )}
     </MotionLink>
   );
 };

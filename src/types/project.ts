@@ -8,6 +8,8 @@ export type Project = {
   featured?: boolean;
   status?: string;
   cardImage?: string;
+  // A finished mockup with its own background that fills the whole card.
+  cardCover?: string;
   theme?: "night" | "navy";
   stores?: ("app-store" | "google-play")[];
   mobileApp?: boolean;
