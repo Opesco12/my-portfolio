@@ -81,12 +81,11 @@ const ProjectDetails = () => {
   );
   usePageMeta(pageMeta);
 
-  // Projects with a cover mockup show a 4:3 gallery. Their own mockups
-  // (kept under /projects/) fill each slide; web screenshots sit padded
+  // Finished 4:3 device mockups live under /projects/. A gallery with any
+  // of them is 4:3: mockups fill each slide and web screenshots sit padded
   // inside it.
-  const hasMockups = Boolean(project?.cardCover);
-  const isMockup = (image: string) =>
-    hasMockups && image.startsWith("/projects/");
+  const isMockup = (image: string) => image.startsWith("/projects/");
+  const hasMockups = Boolean(project?.images.some(isMockup));
 
   const projectIndex = project ? myProjects.indexOf(project) : -1;
   const nextProject =
@@ -124,7 +123,7 @@ const ProjectDetails = () => {
 
   return (
     <main className="w-full bg-white px-5 py-12 sm:px-8 md:py-16">
-      <div className="mx-auto w-full max-w-6xl">
+      <div className="mx-auto w-full max-w-7xl">
         <Link
           to="/projects"
           className="inline-flex min-h-11 items-center gap-2 text-base font-medium text-slate transition-colors duration-200 hover:text-ink"

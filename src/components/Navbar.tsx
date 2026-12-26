@@ -6,13 +6,13 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { pillDark, pillLight } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
-const sectionIds = ["about", "services", "experience", "projects", "contact"];
+const sectionIds = ["projects", "about", "services", "experience", "contact"];
 
 const navLinks = [
+  { name: "Projects", id: "projects", href: "/#projects" },
   { name: "About", id: "about", href: "/#about" },
   { name: "Services", id: "services", href: "/#services" },
   { name: "Experience", id: "experience", href: "/#experience" },
-  { name: "Projects", id: "projects", href: "/#projects" },
 ];
 
 const Navbar = () => {
@@ -187,7 +187,7 @@ const Navbar = () => {
           isScrolled ? "border-line" : "border-transparent"
         }`}
       >
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-4">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4">
           <Link
             to="/"
             onClick={handleHomeClick}
@@ -268,7 +268,7 @@ const Navbar = () => {
             transition={{ duration: 0.24, ease: "easeOut" }}
             className="fixed inset-0 z-[100] bg-night px-5 py-3 text-white sm:px-8 md:hidden"
           >
-            <div className="mx-auto flex h-full max-w-6xl flex-col">
+            <div className="mx-auto flex h-full max-w-7xl flex-col">
               <div className="flex items-center justify-between">
                 <span className="inline-flex min-h-11 items-center px-2 font-mono text-lg font-bold tracking-[-0.06em] text-white">
                   {"</>"}

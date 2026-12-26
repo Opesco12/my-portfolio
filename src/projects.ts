@@ -10,8 +10,10 @@ export const myProjects: Project[] = [
     cardCover: "/projects/pathway-mobile.webp",
     images: [
       "/projects/pathway-mobile.webp",
-      "https://cdn.byteship.cloud/f/p_BsXtyz2w/Screenshot%202026-09-27%20at%2017.38.36.png",
-      "https://cdn.byteship.cloud/f/p_BsXtyz2w/Screenshot%202026-09-27%20at%2000.01.37.png",
+      "/projects/pathway-mobile-invest-portfolio.webp",
+      "/projects/pathway-mobile-login-profile.webp",
+      "/projects/pathway-web-dashboard-login.webp",
+      "/projects/pathway-web-login.webp",
     ],
     technologies: ["typescript", "react", "react-native", "expo"],
     stores: ["app-store", "google-play"],
@@ -65,7 +67,10 @@ export const myProjects: Project[] = [
       "Orchard is a mobile app for iOS and Android, built at Plethora Technologies, that brings a wallet and investing together. Users fund their wallet from a dedicated account number, send money, invest, track their portfolio and browse featured opportunities such as commercial papers. It is built with React Native and Expo, with push notifications through OneSignal.",
     status: "Coming soon",
     cardImage: "/projects/orchard-phone.webp",
-    images: ["/projects/orchard.webp"],
+    images: [
+      "/projects/orchard-dashboard-invest-portfolio.webp",
+      "/projects/orchard-login-profile.webp",
+    ],
     technologies: ["typescript", "react-native", "expo", "onesignal"],
     mobileApp: true,
     featured: true,
@@ -87,18 +92,56 @@ export const myProjects: Project[] = [
     },
   },
   {
+    slug: "fika",
+    title: "Fika",
+    subtitle: "A cross-border payments app for sending money within Africa.",
+    description:
+      "Fika is a mobile app for sending money from Nigeria to Ghana, Kenya and South Africa. Users sign up with email verification, fund a Naira wallet, convert between currencies at a locked rate and follow each transfer until it arrives. The name is Swahili for “arrive”. It is a frontend-only portfolio project built with React Native and Expo: a mock API simulates network delays, failures and transfer status changes, so no real money moves.",
+    cardCover: "/projects/fika-cover.webp",
+    images: [
+      "/projects/fika-wallet.webp",
+      "/projects/fika-onboarding.webp",
+    ],
+    technologies: [
+      "typescript",
+      "react-native",
+      "expo",
+      "TanStack Query",
+      "Zustand",
+      "reanimated",
+    ],
+    mobileApp: true,
+    featured: true,
+    caseStudy: {
+      category: "Mobile application",
+      role: "Design and mobile development with React Native and Expo",
+      overview:
+        "Sending money between African countries is often slow and unclear. Fika shows how a transfer app can make it simple: one Naira wallet with balances in Ghanaian cedi, Kenyan shilling and South African rand, clear rates, and transfers you can follow.",
+      outcome:
+        "A complete payments flow, from sign-up to a tracked transfer, that runs on its own against a mock API with realistic delays and failures.",
+      features: [
+        "Sign-up with email verification and a choice of Nigeria, Ghana, Kenya or South Africa",
+        "Naira wallet with cedi, shilling and rand balances and today’s rates",
+        "Adding money from a dedicated account number, a debit card or USSD",
+        "Currency conversion at a rate locked for a short time",
+        "Recent transfers with live status, such as on its way or delivered",
+        "Mock API that simulates network delays, failures and status changes",
+      ],
+    },
+  },
+  {
     slug: "yonmis-gloss",
     title: "Yonmi’s Gloss",
     subtitle: "An e-commerce platform for beauty products.",
     description:
       "An e-commerce platform built for a lip gloss brand, letting customers browse product listings, read descriptions and customer reviews, and purchase products. It also includes an in-built admin dashboard that serves as a content management system so the client can manage products, orders, and customers.",
+    cardCover: "/projects/yonmis-gloss-cover.webp",
     images: [
-      "https://cdn.byteship.cloud/f/p_BsXtyz2w/yonmi_1.png",
-      "https://cdn.byteship.cloud/f/p_BsXtyz2w/yonmi_2.png",
-      "https://cdn.byteship.cloud/f/p_BsXtyz2w/yonmi.png",
+      "/projects/yonmis-gloss-home.webp",
+      "/projects/yonmis-gloss-shop.webp",
+      "/projects/yonmis-gloss-product.webp",
     ],
     technologies: ["typescript", "react", "tailwind", "firebase"],
-    featured: true,
     caseStudy: {
       category: "E-commerce web application",
       role: "Frontend development and Firebase integration",
@@ -140,11 +183,10 @@ export const myProjects: Project[] = [
     subtitle: "A halal investment dashboard.",
     description:
       "Ethikavest is a Sharia-compliant investment dashboard for managing ethical savings, investments, and charitable giving. It opens with a sign-in flow built for Muslim investors and provides direct access to account tools and compliant investment options to support ethical wealth growth.",
+    cardCover: "/projects/ethikavest-cover.webp",
     images: [
-      "https://cdn.byteship.cloud/f/p_BsXtyz2w/Screenshot%202026-09-27%20at%2000.07.53.png",
-      "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/ethikavest_2.png",
-      "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/ethikavest_3.png",
-      "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/ethikavest_1.png",
+      "/projects/ethikavest-sign-in.webp",
+      "/projects/ethikavest-sign-in-tablet.webp",
     ],
     technologies: ["typescript", "react native", "expo", "postman"],
   },
@@ -154,10 +196,12 @@ export const myProjects: Project[] = [
     subtitle: "A landing page for a fintech startup.",
     description:
       "A landing page for a fintech startup called Swifty.ng. It presents information about the company and its services and guides visitors to sign up for the platform.",
+    cardCover: "/projects/swifty-cover.webp",
     images: [
-      "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/swifty.png",
-      "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/swifty_1.png",
-      "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/swifty_2.png",
+      "/projects/swifty-hero.webp",
+      "/projects/swifty-problem.webp",
+      "/projects/swifty-features.webp",
+      "/projects/swifty-how-it-works.webp",
     ],
     technologies: ["typescript", "react", "tailwind"],
   },
@@ -168,23 +212,8 @@ export const myProjects: Project[] = [
       "An investor portal and companion mobile app for Reliance Asset Management.",
     description:
       "Reliance Asset Management is a digital platform for investors to access and manage their asset portfolio online. It provides a login gateway into investment services from a Securities and Exchange Commission–regulated firm in Nigeria, with embedded chat guidance and compliance notices to help users sign in with confidence. The project also includes a companion mobile app built with Expo, delivering both web and mobile access for investors.",
-    images: ["https://cdn.byteship.cloud/f/p_BsXtyz2w/reliance.png"],
+    cardCover: "/projects/reliance-cover.webp",
+    images: ["/projects/reliance-web-login.webp"],
     technologies: ["typescript", "react", "react-native", "expo", "postman"],
-  },
-  {
-    slug: "campus-buddy",
-    title: "Campus Buddy",
-    subtitle: "A personal finance management app.",
-    description:
-      "Built with React Native using the Expo managed workflow, this personal finance management app helps users, especially students, manage their expenses and income. It includes budgeting, savings, income tracking, and expense tracking.",
-    images: [
-      "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/campus.png",
-      "https://bgupucqvtivewmygbhum.supabase.co/storage/v1/object/public/images/campus_2.png",
-    ],
-    technologies: ["typescript", "react-native", "expo", "reanimated"],
-    expoUrl:
-      "https://expo.dev/preview/update?message=used+asyncstorage+instead+of+firebase&updateRuntimeVersion=1.0.0&createdAt=2025-08-08T17%3A15%3A36.021Z&slug=exp&projectId=9ce01154-0b66-4486-bbc2-58150a87043b&group=e6382dc4-0f13-4754-8bab-62fec49daa64",
-    url: "https://expo.dev/preview/update?message=used+asyncstorage+instead+of+firebase&updateRuntimeVersion=1.0.0&createdAt=2025-08-08T17%3A15%3A36.021Z&slug=exp&projectId=9ce01154-0b66-4486-bbc2-58150a87043b&group=e6382dc4-0f13-4754-8bab-62fec49daa64",
-    mobileApp: true,
   },
 ];

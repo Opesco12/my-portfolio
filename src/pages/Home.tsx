@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
+import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import Experience from "@/components/sections/Experience";
@@ -19,17 +20,13 @@ const Home = () => {
 
   return (
     <main>
-      <About />
-
-      <Services />
-
-      <Experience />
+      <Hero />
 
       <section
         id="projects"
         className="scroll-mt-[84px] bg-surface px-5 py-16 sm:px-8 md:py-24"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
             <motion.h2
               {...reveal()}
@@ -59,6 +56,12 @@ const Home = () => {
           </motion.div>
         </div>
       </section>
+
+      <About />
+
+      <Services />
+
+      <Experience />
 
       <Contact />
     </main>
