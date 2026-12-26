@@ -76,7 +76,7 @@ const Services = () => {
       id="services"
       className="scroll-mt-[84px] border-t border-line bg-white px-5 py-16 sm:px-8 md:py-24"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <motion.h2
           {...reveal()}
           className="max-w-2xl font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-4xl md:text-5xl"

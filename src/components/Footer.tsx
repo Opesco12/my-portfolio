@@ -17,7 +17,7 @@ const Footer = () => {
       data-surface="dark"
       className="border-t border-line-night bg-navy px-5 py-16 text-white sm:px-8 md:py-24"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 md:grid-cols-[1.5fr_0.8fr_1fr]">
           <div>
             <Link

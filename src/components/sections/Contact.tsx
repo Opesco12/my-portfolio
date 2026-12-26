@@ -152,7 +152,7 @@ const Contact = () => {
       data-surface="dark"
       className="scroll-mt-[84px] bg-night px-5 py-16 text-white sm:px-8 md:py-24"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">
           <motion.h2
             {...reveal()}
