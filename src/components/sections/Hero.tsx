@@ -68,7 +68,7 @@ const Hero = () => {
               />
               <span>
                 Hi, I’m{" "}
-                <span className="font-normal text-ink italic">Emmanuel</span,
+                <span className="font-normal text-ink italic">Emmanuel</span>,
               </span>
             </span>
             I build web and mobile apps for{" "}
