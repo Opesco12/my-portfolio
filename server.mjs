@@ -51,7 +51,11 @@ const server = createServer(async (req, res) => {
   const { pathname } = new URL(req.url, "http://localhost");
 
   if (pathname === "/health") {
-    res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
+    res.writeHead(200, {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-served-by": "node-server",
+    });
     res.end('{"status":"ok"}');
     return;
   }
@@ -74,6 +78,7 @@ const server = createServer(async (req, res) => {
   const headers = {
     "content-type": types[extname(file)] ?? "application/octet-stream",
     "x-content-type-options": "nosniff",
+    "x-served-by": "node-server",
     "cache-control": file.startsWith(join(root, "assets") + sep)
       ? "public, max-age=31536000, immutable"
       : "no-cache",
@@ -82,8 +87,6 @@ const server = createServer(async (req, res) => {
   if (req.method === "HEAD") return res.end();
   createReadStream(file).pipe(res);
 });
-
-throw new Error("Deliberate startup crash for the Coolify health-check test");
 
 server.listen(port, () => console.log(`Listening on :${port}`));
 
