@@ -11,7 +11,13 @@ const socialLinks = [
   {
     label: "GitHub",
     href: "https://github.com/Opesco12",
-    icon: <Github size={20} strokeWidth={1.8} aria-hidden="true" />,
+    icon: (
+      <Github
+        size={20}
+        strokeWidth={1.8}
+        aria-hidden="true"
+      />
+    ),
   },
   {
     label: "X",
@@ -29,7 +35,13 @@ const socialLinks = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/emmanuel-oyeleke-330469320/",
-    icon: <Linkedin size={20} strokeWidth={1.8} aria-hidden="true" />,
+    icon: (
+      <Linkedin
+        size={20}
+        strokeWidth={1.8}
+        aria-hidden="true"
+      />
+    ),
   },
 ];
 
@@ -56,7 +68,7 @@ const Hero = () => {
               />
               <span>
                 Hi, I’m{" "}
-                <span className="font-normal text-ink italic">Emmanuel</span>,
+                <span className="font-normal text-ink italic">Opeyemi</span>,
               </span>
             </span>
             I build web and mobile apps for{" "}
@@ -70,7 +82,10 @@ const Hero = () => {
             >
               Email me
             </a>
-            <a href="#projects" className={textLink}>
+            <a
+              href="#projects"
+              className={textLink}
+            >
               See my work
             </a>
           </div>
