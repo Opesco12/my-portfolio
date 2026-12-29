@@ -88,8 +88,6 @@ const server = createServer(async (req, res) => {
   createReadStream(file).pipe(res);
 });
 
-throw new Error("Deliberate startup crash for the Coolify health-check test");
-
 server.listen(port, () => console.log(`Listening on :${port}`));
 
 for (const signal of ["SIGTERM", "SIGINT"]) {
